@@ -71,7 +71,7 @@ ENTIDADES = {
         "busca": ["nome"],
     },
     "funcionarios": {
-        "model": m.Funcionario, "icone": "🧑‍💼", "grupo": "Equipe",
+        "model": m.Funcionario, "icone": "💼", "grupo": "Equipe",
         "colunas": ["nome", "cpf", "cargo"],
         "busca": ["nome", "cpf", "cargo__nome"],
     },
@@ -89,13 +89,29 @@ ENTIDADES = {
 }
 
 
-def menu():
-    """Agrupa as entidades para o menu lateral."""
+ICONES_GRUPO = {
+    "Alunos": "🧍",
+    "Financeiro": "💰",
+    "Aulas": "🤸",
+    "Equipe": "🏋️",
+    "Estrutura": "⚙️",
+}
+
+
+def menu(slug_atual=None):
+    """Agrupa as entidades para o menu lateral (seções que abrem e fecham)."""
     grupos = {}
     for slug, cfg in ENTIDADES.items():
-        grupos.setdefault(cfg["grupo"], []).append({
+        grupo = grupos.setdefault(cfg["grupo"], {
+            "nome": cfg["grupo"],
+            "icone": ICONES_GRUPO.get(cfg["grupo"], "📁"),
+            "itens": [],
+            "aberto": False,
+        })
+        grupo["itens"].append({
             "slug": slug,
-            "icone": cfg["icone"],
             "nome": cfg["model"]._meta.verbose_name_plural.capitalize(),
         })
-    return grupos
+        if slug == slug_atual:
+            grupo["aberto"] = True
+    return list(grupos.values())

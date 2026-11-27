@@ -65,6 +65,44 @@ a { color: inherit; text-decoration: none; }
 .menu-item.ativo { background: var(--destaque); color: #111; font-weight: 700; box-shadow: 0 6px 18px -8px rgba(198,244,50,.6); }
 .menu-ico { display: inline-block; width: 22px; text-align: center; margin-right: 4px; }
 
+/* Seções do menu que abrem e fecham */
+.menu-secao { margin-top: 4px; }
+.menu-titulo {
+  display: flex; align-items: center;
+  padding: 10px 12px; border-radius: 8px;
+  color: var(--texto); font-weight: 600; font-size: 14px;
+  cursor: pointer; list-style: none; user-select: none;
+  transition: background .15s, color .15s;
+}
+.menu-titulo::-webkit-details-marker { display: none; }
+.menu-titulo:hover { background: var(--painel-2); }
+.menu-titulo:focus-visible { outline: 2px solid var(--destaque); outline-offset: 2px; }
+.menu-seta {
+  margin-left: auto; width: 8px; height: 8px;
+  border-right: 2px solid var(--texto-2); border-bottom: 2px solid var(--texto-2);
+  transform: rotate(-45deg); transition: transform .2s;
+}
+.menu-secao[open] > .menu-titulo { color: var(--destaque); }
+.menu-secao[open] .menu-seta { transform: rotate(45deg); border-color: var(--destaque); }
+
+.submenu {
+  margin: 2px 0 8px 23px; padding-left: 12px;
+  border-left: 1px solid var(--borda);
+  display: flex; flex-direction: column;
+}
+.menu-secao[open] .submenu { animation: descer .2s ease-out; }
+@keyframes descer { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+.submenu-item {
+  padding: 8px 12px; border-radius: 6px;
+  color: var(--texto-2); font-size: 14px; font-weight: 500;
+  border-bottom: 1px solid rgba(255,255,255,.04);
+  transition: background .15s, color .15s;
+}
+.submenu-item:last-child { border-bottom: none; }
+.submenu-item:hover { color: var(--texto); background: var(--painel-2); }
+.submenu-item.ativo { color: var(--destaque); font-weight: 700; background: rgba(198,244,50,.08); }
+.menu-admin { margin-top: 18px; border-top: 1px solid var(--borda); border-radius: 0; padding-top: 14px; }
+
 /* ---------- Conteúdo ---------- */
 .conteudo {
   margin-left: 250px;

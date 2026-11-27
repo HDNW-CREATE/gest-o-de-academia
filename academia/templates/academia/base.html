@@ -22,14 +22,17 @@
     <p class="logo-sub">Gestão de Academia</p>
     <nav>
       <a href="{% url 'painel' %}" class="menu-item {% if not slug %}ativo{% endif %}"><span class="menu-ico">📊</span> Painel</a>
-      {% for grupo, itens in menu_grupos.items %}
-        <p class="menu-grupo">{{ grupo }}</p>
-        {% for item in itens %}
-          <a href="{% url 'listar' item.slug %}" class="menu-item {% if slug == item.slug %}ativo{% endif %}"><span class="menu-ico">{{ item.icone }}</span> {{ item.nome }}</a>
-        {% endfor %}
+      {% for grupo in menu_grupos %}
+        <details class="menu-secao" {% if grupo.aberto %}open{% endif %}>
+          <summary class="menu-titulo"><span class="menu-ico">{{ grupo.icone }}</span> {{ grupo.nome }}<span class="menu-seta" aria-hidden="true"></span></summary>
+          <div class="submenu">
+            {% for item in grupo.itens %}
+              <a href="{% url 'listar' item.slug %}" class="submenu-item {% if slug == item.slug %}ativo{% endif %}">{{ item.nome }}</a>
+            {% endfor %}
+          </div>
+        </details>
       {% endfor %}
-      <p class="menu-grupo">Sistema</p>
-      <a href="/admin/" class="menu-item"><span class="menu-ico">🔐</span> Admin Django</a>
+      <a href="/admin/" class="menu-item menu-admin"><span class="menu-ico">🔐</span> Admin Django</a>
     </nav>
   </aside>
   <label for="menu-toggle" class="sombra-menu" aria-hidden="true"></label>
