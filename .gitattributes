@@ -1,0 +1,5 @@
+# Normaliza finais de linha dos arquivos de texto
+* text=auto
+
+# O banco SQLite é binário: nunca alterar nem tentar juntar (merge)
+*.sqlite3 binary

@@ -7,7 +7,7 @@ from decimal import Decimal
 
 from django.core.management.base import BaseCommand
 
-from academia.models import (Aluno, Aula, AvaliacaoFisica, Cargo, Endereco,
+from GestaoAcademiaAPP.models import (Aluno, Aula, AvaliacaoFisica, Cargo, Endereco,
                              Equipamento, Funcionario, Horario, Instrutor,
                              Matricula, Modalidade, Pagamento, Plano, Presenca,
                              Turma)
