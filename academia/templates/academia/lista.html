@@ -1,0 +1,83 @@
+{% extends "academia/base.html" %}
+{% block titulo %}{{ titulo }}{% endblock %}
+{% block conteudo %}
+<header class="topo">
+  <div>
+    <p class="sobretitulo">{{ cfg.grupo }}</p>
+    <h1>{{ cfg.icone }} {{ titulo }}</h1>
+    <p class="subtitulo">{{ total }} registro{{ total|pluralize }}{% if busca %} encontrado{{ total|pluralize }} para “{{ busca }}”{% endif %}</p>
+  </div>
+  <a href="{% url 'novo' slug %}" class="btn">+ Cadastrar {{ singular }}</a>
+</header>
+
+<form method="get" class="busca">
+  <div class="busca-campo">
+    <span aria-hidden="true">🔎</span>
+    <input type="search" name="q" value="{{ busca }}" placeholder="Buscar {{ titulo|lower }}..." aria-label="Buscar">
+  </div>
+  {% if ordem %}<input type="hidden" name="ordem" value="{{ ordem }}">{% endif %}
+  <button type="submit" class="btn btn-sec">Buscar</button>
+  {% if busca %}<a href="{% url 'listar' slug %}" class="link-limpar">limpar</a>{% endif %}
+</form>
+
+<div class="tabela-box">
+  <table>
+    <thead>
+      <tr>
+        <th class="id">#</th>
+        {% for c in cabecalhos %}
+          <th>
+            {% if c.ordenavel %}
+              <a href="?ordem={{ c.link }}{% if busca %}&q={{ busca|urlencode }}{% endif %}" class="ordenar {% if c.ativo %}ativo{% endif %}">
+                {{ c.nome }}<span class="seta">{% if c.ativo %}{% if c.desc %}▼{% else %}▲{% endif %}{% else %}↕{% endif %}</span>
+              </a>
+            {% else %}{{ c.nome }}{% endif %}
+          </th>
+        {% endfor %}
+        <th class="acoes">Ações</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for linha in linhas %}
+        <tr>
+          <td class="id">{{ linha.pk }}</td>
+          {% for cel in linha.celulas %}
+            <td{% if cel.numero %} class="num"{% endif %}>
+              {% if cel.selo %}<span class="selo selo-{{ cel.selo }}">{{ cel.texto }}</span>{% else %}{{ cel.texto }}{% endif %}
+            </td>
+          {% endfor %}
+          <td class="acoes">
+            <a href="{% url 'editar' slug linha.pk %}" class="btn-mini">✏️ Editar</a>
+            <a href="{% url 'excluir' slug linha.pk %}" class="btn-mini perigo">🗑️ Excluir</a>
+          </td>
+        </tr>
+      {% empty %}
+        <tr><td colspan="99" class="vazio">
+          <div class="vazio-box">
+            <span class="vazio-ico">{{ cfg.icone }}</span>
+            {% if busca %}
+              <p>Nada encontrado para “{{ busca }}”.</p>
+              <a href="{% url 'listar' slug %}" class="btn btn-sec">Limpar busca</a>
+            {% else %}
+              <p>Nenhum(a) {{ singular }} cadastrado(a) ainda.</p>
+              <a href="{% url 'novo' slug %}" class="btn">+ Cadastrar o primeiro</a>
+            {% endif %}
+          </div>
+        </td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+
+{% if pagina.has_other_pages %}
+<nav class="paginacao" aria-label="Páginas">
+  {% if pagina.has_previous %}
+    <a href="?pagina={{ pagina.previous_page_number }}{% if busca %}&q={{ busca|urlencode }}{% endif %}{% if ordem %}&ordem={{ ordem }}{% endif %}" class="btn-mini">← Anterior</a>
+  {% endif %}
+  <span>Página {{ pagina.number }} de {{ pagina.paginator.num_pages }}</span>
+  {% if pagina.has_next %}
+    <a href="?pagina={{ pagina.next_page_number }}{% if busca %}&q={{ busca|urlencode }}{% endif %}{% if ordem %}&ordem={{ ordem }}{% endif %}" class="btn-mini">Próxima →</a>
+  {% endif %}
+</nav>
+{% endif %}
+{% endblock %}
