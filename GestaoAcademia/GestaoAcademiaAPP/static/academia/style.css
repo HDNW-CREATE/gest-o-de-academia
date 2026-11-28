@@ -366,7 +366,6 @@ th.id, td.id { width: 56px; }
   border: 2px solid var(--destaque); background: var(--painel-2);
 }
 .barra-mobile .logo-mascote { width: 34px; height: 34px; }
-.sidebar { padding-bottom: 110px; } /* espaço para o botão do Iron não cobrir o menu */
 
 .hero-mascote {
   position: relative; display: flex; align-items: center; justify-content: space-between; gap: 20px;

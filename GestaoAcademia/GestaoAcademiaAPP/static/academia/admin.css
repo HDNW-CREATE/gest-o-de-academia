@@ -241,7 +241,6 @@ input[type=submit].default, .submit-row input.default, .button.default {
 /* ---------- Mascote (Iron) no ADM ---------- */
 .marca-adm { display: inline-flex; align-items: center; gap: 10px; }
 .marca-mascote { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; border: 2px solid var(--accent); background: #1f232c; }
-#nav-sidebar { padding-bottom: 110px; }
 
 .adm-hero {
   position: relative; align-items: center; overflow: hidden;

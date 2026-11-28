@@ -1,4 +1,4 @@
-/* ===== Iron — chatbot do canto inferior esquerdo (site e ADM) ===== */
+/* ===== Iron — chatbot do canto inferior direito (site e ADM) ===== */
 .iron-bot {
   --ib-fundo: #0f1115;
   --ib-painel: #181b22;
@@ -8,7 +8,7 @@
   --ib-texto-2: #9aa1ae;
   --ib-lima: #c6f432;
   position: fixed;
-  left: max(20px, env(safe-area-inset-left, 0px));
+  right: max(20px, env(safe-area-inset-right, 0px));
   bottom: max(20px, env(safe-area-inset-bottom, 0px));
   z-index: 1000;
   font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
@@ -32,7 +32,7 @@
 .iron-bot-botao:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
 .iron-bot-botao img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; display: block; }
 .iron-bot-ponto {
-  position: absolute; right: 2px; top: 2px; width: 14px; height: 14px; border-radius: 50%;
+  position: absolute; left: 2px; top: 2px; width: 14px; height: 14px; border-radius: 50%;
   background: var(--ib-lima); border: 2px solid var(--ib-fundo);
 }
 .iron-bot.aberto .iron-bot-botao { animation: none; }
@@ -44,8 +44,8 @@
 
 /* Balão de convite */
 .iron-bot-balao {
-  position: absolute; left: 0; bottom: 84px; width: 250px; cursor: pointer;
-  background: var(--ib-lima); color: #0f1115; border-radius: 14px 14px 14px 4px;
+  position: absolute; right: 0; bottom: 84px; width: 250px; cursor: pointer;
+  background: var(--ib-lima); color: #0f1115; border-radius: 14px 14px 4px 14px;
   padding: 12px 30px 12px 14px; box-shadow: 0 12px 30px -10px rgba(0,0,0,.5);
   animation: iron-entra .3s ease-out;
 }
@@ -58,7 +58,7 @@
 
 /* Janela do chat */
 .iron-bot-janela {
-  position: absolute; left: 0; bottom: 84px;
+  position: absolute; right: 0; bottom: 84px;
   width: min(370px, calc(100vw - 40px)); height: min(540px, calc(100vh - 130px));
   display: flex; flex-direction: column;
   background: var(--ib-fundo); border: 1px solid var(--ib-borda); border-radius: 18px;
@@ -121,7 +121,7 @@
   .iron-bot-botao, .iron-bot-janela, .iron-bot-balao, .iron-digitando i { animation: none; }
 }
 @media (max-width: 480px) {
-  .iron-bot { left: 12px; bottom: 12px; }
+  .iron-bot { right: 12px; bottom: 12px; }
   .iron-bot-botao { width: 58px; height: 58px; }
   .iron-bot-janela, .iron-bot-balao { bottom: 72px; }
   .iron-bot-janela { width: calc(100vw - 24px); height: min(520px, calc(100vh - 100px)); }

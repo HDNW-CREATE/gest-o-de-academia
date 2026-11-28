@@ -1,6 +1,6 @@
 {% load static %}{# Iron, o mascote-assistente. Incluído no site e no ADM. #}
 {{ iron_bot|json_script:"iron-bot-config" }}
-<link rel="stylesheet" href="{% static 'academia/chatbot.css' %}">
+<link rel="stylesheet" href="{% static 'academia/chatbot.css' %}?v=2">
 <div class="iron-bot" id="iron-bot" data-rosto="{% static 'academia/img/mascote-rosto.png' %}">
   <div class="iron-bot-balao" id="iron-bot-balao" hidden>
     <button type="button" class="iron-bot-balao-fechar" aria-label="Fechar aviso">×</button>
@@ -28,4 +28,4 @@
     <span class="iron-bot-ponto" aria-hidden="true"></span>
   </button>
 </div>
-<script src="{% static 'academia/chatbot.js' %}" defer></script>
+<script src="{% static 'academia/chatbot.js' %}?v=2" defer></script>
