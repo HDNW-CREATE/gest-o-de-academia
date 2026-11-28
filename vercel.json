@@ -1,0 +1,8 @@
+{
+  "builds": [
+    { "src": "GestaoAcademia/GestaoAcademia/wsgi.py", "use": "@vercel/python" }
+  ],
+  "routes": [
+    { "src": "/(.*)", "dest": "GestaoAcademia/GestaoAcademia/wsgi.py" }
+  ]
+}
