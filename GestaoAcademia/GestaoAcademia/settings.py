@@ -35,13 +35,14 @@ ALLOWED_HOSTS = [h for h in os.environ.get("DJANGO_ALLOWED_HOSTS", "").split(","
 # Application definition
 
 INSTALLED_APPS = [
-    "django.contrib.admin",
+    # o app vem antes do admin para que os templates em templates/admin/ personalizem o ADM
+    "GestaoAcademiaAPP",
+    "GestaoAcademiaAPP.admin_config.AcademiaAdminConfig",  # /admin/ personalizado (no lugar de django.contrib.admin)
     "django.contrib.auth",
     "django.contrib.contenttypes",
     "django.contrib.sessions",
     "django.contrib.messages",
     "django.contrib.staticfiles",
-    "GestaoAcademiaAPP",
 ]
 
 MIDDLEWARE = [

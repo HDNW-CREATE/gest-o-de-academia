@@ -1,0 +1,128 @@
+{% extends "admin/base_site.html" %}
+{% load log %}
+
+{% block bodyclass %}{{ block.super }} dashboard painel-adm{% endblock %}
+{% block nav-breadcrumbs %}{% endblock %}
+{% block nav-sidebar %}{% endblock %}
+{% block content_title %}{% endblock %}
+
+{% block content %}
+<div class="adm-topo">
+  <div>
+    <h1>{{ title }}</h1>
+    <p>{{ hoje|date:"l, j \d\e F \d\e Y"|capfirst }} · escolha uma ação abaixo ou abra um cadastro.</p>
+  </div>
+  <a class="adm-btn-sec" href="/">← Voltar ao sistema</a>
+</div>
+
+{# ---------- Números principais ---------- #}
+<section class="adm-kpis" aria-label="Resumo">
+  {% for k in indicadores %}
+    <a href="{{ k.url }}" class="adm-kpi{% if k.alerta %} alerta{% endif %}">
+      <span class="ico" aria-hidden="true">{{ k.icone }}</span>
+      <strong>{{ k.valor }}</strong>
+      <span class="rotulo">{{ k.rotulo }}</span>
+    </a>
+  {% endfor %}
+</section>
+
+{# ---------- Ações rápidas ---------- #}
+{% if acoes_rapidas %}
+<h2 class="adm-h2">Ações rápidas</h2>
+<section class="adm-acoes">
+  {% for a in acoes_rapidas %}
+    <a href="{{ a.url }}" class="adm-acao"><span aria-hidden="true">{{ a.icone }}</span> {{ a.rotulo }}</a>
+  {% endfor %}
+</section>
+{% endif %}
+
+<div class="adm-grade">
+  {# ---------- Cadastros agrupados ---------- #}
+  <div>
+    <h2 class="adm-h2">Cadastros</h2>
+    <div class="adm-grupos">
+      {% for g in app_list %}
+        <div class="adm-grupo">
+          <h3><span aria-hidden="true">{{ g.icone }}</span> {{ g.name }}</h3>
+          <ul>
+            {% for m in g.models %}
+              <li>
+                {% if m.admin_url %}
+                  <a class="nome" href="{{ m.admin_url }}"><span aria-hidden="true">{{ m.icone }}</span> {{ m.name }}</a>
+                {% else %}
+                  <span class="nome"><span aria-hidden="true">{{ m.icone }}</span> {{ m.name }}</span>
+                {% endif %}
+                {% if m.total is not None %}<span class="qtd" title="registros cadastrados">{{ m.total }}</span>{% endif %}
+                {% if m.add_url %}<a class="add" href="{{ m.add_url }}" aria-label="Adicionar {{ m.name }}">＋ Novo</a>{% endif %}
+              </li>
+            {% endfor %}
+          </ul>
+        </div>
+      {% empty %}
+        <p>Você não tem permissão para ver nenhum cadastro.</p>
+      {% endfor %}
+    </div>
+  </div>
+
+  {# ---------- Lateral: atenção, próximas aulas, histórico ---------- #}
+  <aside class="adm-lateral">
+    <div class="adm-cartao">
+      <h3>⚠️ Precisa de atenção</h3>
+      {% if pendentes or equipamentos %}
+        <ul class="adm-lista">
+          {% for p in pendentes %}
+            <li>
+              <a href="{{ p.url }}">{{ p.aluno }}</a>
+              <span class="det">{{ p.valor }} · {{ p.data|date:"d/m" }}</span>
+              <span class="selo-adm {% if p.atrasado %}perigo{% else %}aviso{% endif %}">{{ p.status }}</span>
+            </li>
+          {% endfor %}
+          {% for e in equipamentos %}
+            <li>
+              <a href="{{ e.url }}">🛠️ {{ e.nome }}</a>
+              <span class="selo-adm {% if e.quebrado %}perigo{% else %}aviso{% endif %}">{{ e.status }}</span>
+            </li>
+          {% endfor %}
+        </ul>
+      {% else %}
+        <p class="vazio">Tudo em dia. 🎉</p>
+      {% endif %}
+    </div>
+
+    <div class="adm-cartao">
+      <h3>📅 Próximas aulas</h3>
+      {% if proximas %}
+        <ul class="adm-lista">
+          {% for a in proximas %}
+            <li><a href="{{ a.url }}">{{ a.texto }}</a><span class="det">{{ a.data|date:"D d/m" }} · {{ a.hora|time:"H:i" }}</span></li>
+          {% endfor %}
+        </ul>
+      {% else %}
+        <p class="vazio">Nenhuma aula agendada.</p>
+      {% endif %}
+    </div>
+
+    <div class="adm-cartao">
+      <h3>🕘 Suas últimas alterações</h3>
+      {% get_admin_log 6 as admin_log for_user user %}
+      {% if admin_log %}
+        <ul class="adm-lista">
+          {% for entry in admin_log %}
+            <li>
+              <span class="tipo {% if entry.is_addition %}add{% elif entry.is_change %}mud{% else %}del{% endif %}">
+                {% if entry.is_addition %}Criou{% elif entry.is_change %}Editou{% else %}Excluiu{% endif %}
+              </span>
+              {% if entry.is_deletion or not entry.get_admin_url %}{{ entry.object_repr }}{% else %}<a href="{{ entry.get_admin_url }}">{{ entry.object_repr }}</a>{% endif %}
+              <span class="det">{{ entry.content_type.name|default:"" }} · há {{ entry.action_time|timesince }}</span>
+            </li>
+          {% endfor %}
+        </ul>
+      {% else %}
+        <p class="vazio">Nada por aqui ainda.</p>
+      {% endif %}
+    </div>
+  </aside>
+</div>
+{% endblock %}
+
+{% block sidebar %}{% endblock %}
