@@ -98,10 +98,21 @@ if DATABASE_URL:
 
     DATABASES = {"default": dj_database_url.parse(DATABASE_URL, conn_max_age=0)}
 else:
+    SQLITE_PATH = BASE_DIR / "db.sqlite3"
+    # Na Vercel o disco do projeto é somente leitura: copia o banco para /tmp,
+    # que aceita escrita (os dados novos duram só enquanto a função estiver ativa;
+    # para dados permanentes, configure DATABASE_URL com um Postgres).
+    if os.environ.get("VERCEL"):
+        import shutil
+
+        tmp_db = Path("/tmp/db.sqlite3")
+        if not tmp_db.exists() and SQLITE_PATH.exists():
+            shutil.copyfile(SQLITE_PATH, tmp_db)
+        SQLITE_PATH = tmp_db
     DATABASES = {
         "default": {
             "ENGINE": "django.db.backends.sqlite3",
-            "NAME": BASE_DIR / "db.sqlite3",
+            "NAME": SQLITE_PATH,
         }
     }
 
