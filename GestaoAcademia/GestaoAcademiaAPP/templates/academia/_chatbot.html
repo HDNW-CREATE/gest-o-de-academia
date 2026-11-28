@@ -1,0 +1,31 @@
+{% load static %}{# Iron, o mascote-assistente. Incluído no site e no ADM. #}
+{{ iron_bot|json_script:"iron-bot-config" }}
+<link rel="stylesheet" href="{% static 'academia/chatbot.css' %}">
+<div class="iron-bot" id="iron-bot" data-rosto="{% static 'academia/img/mascote-rosto.png' %}">
+  <div class="iron-bot-balao" id="iron-bot-balao" hidden>
+    <button type="button" class="iron-bot-balao-fechar" aria-label="Fechar aviso">×</button>
+    <p><b>E aí! Eu sou o Iron 💪</b> Quer adicionar um aluno, uma máquina ou outra coisa?</p>
+  </div>
+
+  <section class="iron-bot-janela" id="iron-bot-janela" role="dialog" aria-label="Assistente Iron" hidden>
+    <header class="iron-bot-topo">
+      <img src="{% static 'academia/img/mascote-rosto.png' %}" alt="" width="40" height="40">
+      <div>
+        <strong>Iron</strong>
+        <span>Mascote da IronFit · online</span>
+      </div>
+      <button type="button" class="iron-bot-fechar" aria-label="Fechar assistente">×</button>
+    </header>
+    <div class="iron-bot-msgs" id="iron-bot-msgs" aria-live="polite"></div>
+    <form class="iron-bot-form" id="iron-bot-form" autocomplete="off">
+      <input type="text" id="iron-bot-texto" placeholder="Ex.: adicionar aluno, ver pagamentos…" aria-label="Escreva o que você quer fazer">
+      <button type="submit" aria-label="Enviar">➤</button>
+    </form>
+  </section>
+
+  <button type="button" class="iron-bot-botao" id="iron-bot-botao" aria-label="Abrir assistente Iron" aria-expanded="false">
+    <img src="{% static 'academia/img/mascote-rosto.png' %}" alt="" width="64" height="64">
+    <span class="iron-bot-ponto" aria-hidden="true"></span>
+  </button>
+</div>
+<script src="{% static 'academia/chatbot.js' %}" defer></script>

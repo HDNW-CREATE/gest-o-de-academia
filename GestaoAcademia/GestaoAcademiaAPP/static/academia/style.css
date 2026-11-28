@@ -358,3 +358,39 @@ th.id, td.id { width: 56px; }
   .card strong { font-size: 30px; }
   .busca { flex-wrap: wrap; }
 }
+
+/* ---------- Mascote (Iron) ---------- */
+.logo-com-mascote { display: flex; align-items: center; gap: 8px; }
+.logo-mascote {
+  width: 44px; height: 44px; border-radius: 50%; object-fit: cover;
+  border: 2px solid var(--destaque); background: var(--painel-2);
+}
+.barra-mobile .logo-mascote { width: 34px; height: 34px; }
+.sidebar { padding-bottom: 110px; } /* espaço para o botão do Iron não cobrir o menu */
+
+.hero-mascote {
+  position: relative; display: flex; align-items: center; justify-content: space-between; gap: 20px;
+  background: radial-gradient(120% 140% at 100% 0%, rgba(198,244,50,.16), transparent 55%), var(--painel);
+  border: 1px solid var(--borda); border-radius: var(--raio); padding: 26px 30px 0 30px;
+  margin-bottom: 22px; overflow: hidden; min-height: 220px;
+}
+.hero-texto { flex: 1; max-width: 620px; padding-bottom: 26px; }
+.hero-tag {
+  display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase;
+  color: #111; background: var(--destaque); padding: 4px 9px; border-radius: 6px; margin-bottom: 12px;
+}
+.hero-texto h2 { font-family: "Bebas Neue", sans-serif; font-weight: 400; font-size: 36px; letter-spacing: .5px; line-height: 1.05; }
+.hero-texto h2 span { color: var(--destaque); }
+.hero-texto p { color: var(--texto-2); margin-top: 10px; max-width: 520px; }
+.hero-texto p b { color: var(--texto); }
+.hero-acoes { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+.hero-acoes button { font: inherit; font-weight: 700; cursor: pointer; border: 0; }
+.hero-img {
+  display: block; width: 230px; height: auto; align-self: flex-end; margin-bottom: -40px;
+  filter: drop-shadow(0 14px 26px rgba(0,0,0,.5));
+}
+@media (max-width: 700px) {
+  .hero-mascote { flex-direction: column-reverse; align-items: flex-start; padding: 20px 20px 0; }
+  .hero-img { width: 160px; margin: 0 auto -30px; }
+  .hero-texto h2 { font-size: 30px; }
+}

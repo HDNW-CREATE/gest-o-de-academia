@@ -237,3 +237,32 @@ input[type=submit].default, .submit-row input.default, .button.default {
   .painel-adm #content { padding: 16px; }
   #header { padding: 12px 16px; }
 }
+
+/* ---------- Mascote (Iron) no ADM ---------- */
+.marca-adm { display: inline-flex; align-items: center; gap: 10px; }
+.marca-mascote { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; border: 2px solid var(--accent); background: #1f232c; }
+#nav-sidebar { padding-bottom: 110px; }
+
+.adm-hero {
+  position: relative; align-items: center; overflow: hidden;
+  background: radial-gradient(120% 160% at 0% 0%, rgba(198,244,50,.22), transparent 55%), #181b22;
+  border-radius: 16px; padding: 22px 26px 22px 200px; min-height: 160px; color: #e8eaef;
+}
+.adm-hero-img {
+  position: absolute; left: 18px; bottom: -36px; width: 165px; height: auto;
+  filter: drop-shadow(0 12px 22px rgba(0,0,0,.5));
+}
+.adm-hero-texto { flex: 1; min-width: 220px; }
+.adm-hero .adm-hero-texto h1 { color: #fff; }
+.adm-hero .adm-hero-texto p { color: #9aa1ae; }
+.adm-hero-tag {
+  display: inline-block; font-size: .68rem; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase;
+  background: var(--accent); color: #0f1115; padding: 3px 8px; border-radius: 5px; margin-bottom: 8px;
+}
+.adm-hero-acoes { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.adm-hero-acoes button.adm-acao { border: 0; font: inherit; font-weight: 700; cursor: pointer; }
+.adm-hero .adm-btn-sec { background: transparent; color: #e8eaef !important; border-color: #353b47; }
+@media (max-width: 767px) {
+  .adm-hero { padding: 20px 18px 130px; }
+  .adm-hero-img { left: auto; right: 12px; width: 120px; bottom: -24px; }
+}

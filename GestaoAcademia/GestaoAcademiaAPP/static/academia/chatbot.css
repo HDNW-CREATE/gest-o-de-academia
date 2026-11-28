@@ -1,0 +1,128 @@
+/* ===== Iron — chatbot do canto inferior esquerdo (site e ADM) ===== */
+.iron-bot {
+  --ib-fundo: #0f1115;
+  --ib-painel: #181b22;
+  --ib-painel-2: #1f232c;
+  --ib-borda: #2a2f3a;
+  --ib-texto: #e8eaef;
+  --ib-texto-2: #9aa1ae;
+  --ib-lima: #c6f432;
+  position: fixed;
+  left: max(20px, env(safe-area-inset-left, 0px));
+  bottom: max(20px, env(safe-area-inset-bottom, 0px));
+  z-index: 1000;
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--ib-texto);
+}
+.iron-bot *, .iron-bot *::before, .iron-bot *::after { box-sizing: border-box; }
+.iron-bot [hidden] { display: none !important; }
+
+/* Botão redondo com o rosto do mascote */
+.iron-bot-botao {
+  position: relative;
+  width: 68px; height: 68px; padding: 0; border-radius: 50%;
+  border: 3px solid var(--ib-lima); background: var(--ib-fundo); cursor: pointer; overflow: visible;
+  box-shadow: 0 10px 28px -8px rgba(0, 0, 0, .55), 0 0 0 0 rgba(198, 244, 50, .55);
+  animation: iron-pulso 2.6s ease-out infinite;
+  transition: transform .15s;
+}
+.iron-bot-botao:hover { transform: scale(1.06) rotate(-4deg); }
+.iron-bot-botao:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+.iron-bot-botao img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; display: block; }
+.iron-bot-ponto {
+  position: absolute; right: 2px; top: 2px; width: 14px; height: 14px; border-radius: 50%;
+  background: var(--ib-lima); border: 2px solid var(--ib-fundo);
+}
+.iron-bot.aberto .iron-bot-botao { animation: none; }
+@keyframes iron-pulso {
+  0% { box-shadow: 0 10px 28px -8px rgba(0,0,0,.55), 0 0 0 0 rgba(198,244,50,.55); }
+  70% { box-shadow: 0 10px 28px -8px rgba(0,0,0,.55), 0 0 0 16px rgba(198,244,50,0); }
+  100% { box-shadow: 0 10px 28px -8px rgba(0,0,0,.55), 0 0 0 0 rgba(198,244,50,0); }
+}
+
+/* Balão de convite */
+.iron-bot-balao {
+  position: absolute; left: 0; bottom: 84px; width: 250px; cursor: pointer;
+  background: var(--ib-lima); color: #0f1115; border-radius: 14px 14px 14px 4px;
+  padding: 12px 30px 12px 14px; box-shadow: 0 12px 30px -10px rgba(0,0,0,.5);
+  animation: iron-entra .3s ease-out;
+}
+.iron-bot-balao p { margin: 0; font-size: 13px; }
+.iron-bot-balao b { display: block; margin-bottom: 2px; }
+.iron-bot-balao-fechar {
+  position: absolute; top: 4px; right: 6px; border: 0; background: none; cursor: pointer;
+  font-size: 18px; line-height: 1; color: #0f1115; padding: 4px;
+}
+
+/* Janela do chat */
+.iron-bot-janela {
+  position: absolute; left: 0; bottom: 84px;
+  width: min(370px, calc(100vw - 40px)); height: min(540px, calc(100vh - 130px));
+  display: flex; flex-direction: column;
+  background: var(--ib-fundo); border: 1px solid var(--ib-borda); border-radius: 18px;
+  box-shadow: 0 24px 60px -12px rgba(0, 0, 0, .6); overflow: hidden;
+  animation: iron-entra .22s ease-out;
+}
+@keyframes iron-entra { from { opacity: 0; transform: translateY(10px) scale(.98); } to { opacity: 1; transform: none; } }
+
+.iron-bot-topo {
+  display: flex; align-items: center; gap: 10px; padding: 12px 14px;
+  background: var(--ib-painel); border-bottom: 2px solid var(--ib-lima);
+}
+.iron-bot-topo img { width: 40px; height: 40px; border-radius: 50%; background: var(--ib-painel-2); object-fit: cover; }
+.iron-bot-topo div { flex: 1; display: flex; flex-direction: column; }
+.iron-bot-topo strong { font-family: "Bebas Neue", "Inter", sans-serif; font-size: 22px; letter-spacing: 1px; font-weight: 400; line-height: 1; color: var(--ib-lima); }
+.iron-bot-topo span { font-size: 12px; color: var(--ib-texto-2); }
+.iron-bot-fechar {
+  border: 0; background: var(--ib-painel-2); color: var(--ib-texto); width: 32px; height: 32px;
+  border-radius: 8px; font-size: 20px; line-height: 1; cursor: pointer;
+}
+.iron-bot-fechar:hover { background: var(--ib-borda); }
+
+.iron-bot-msgs { flex: 1; overflow-y: auto; padding: 14px; display: flex; flex-direction: column; gap: 8px; }
+.iron-msg { display: flex; gap: 8px; align-items: flex-end; max-width: 92%; }
+.iron-msg img { width: 28px; height: 28px; border-radius: 50%; object-fit: cover; flex-shrink: 0; background: var(--ib-painel-2); }
+.iron-msg.eu { align-self: flex-end; }
+.iron-bolha { padding: 9px 12px; border-radius: 14px; background: var(--ib-painel-2); border-bottom-left-radius: 4px; }
+.iron-msg.eu .iron-bolha { background: var(--ib-lima); color: #0f1115; font-weight: 500; border-radius: 14px; border-bottom-right-radius: 4px; }
+.iron-bolha a { color: var(--ib-lima); font-weight: 700; text-decoration: underline; }
+.iron-bolha b { color: #fff; }
+
+.iron-opcoes { display: flex; flex-wrap: wrap; gap: 6px; padding-left: 36px; }
+.iron-chip {
+  border: 1px solid var(--ib-lima); background: transparent; color: var(--ib-lima);
+  padding: 7px 11px; border-radius: 999px; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer;
+  transition: background .12s, color .12s;
+}
+.iron-chip:hover, .iron-chip:focus-visible { background: var(--ib-lima); color: #0f1115; outline: none; }
+.iron-chip.sec { border-color: var(--ib-borda); color: var(--ib-texto-2); }
+.iron-chip.sec:hover { background: var(--ib-painel-2); color: var(--ib-texto); }
+
+.iron-digitando { display: flex; gap: 4px; padding: 12px 14px; }
+.iron-digitando i { width: 6px; height: 6px; border-radius: 50%; background: var(--ib-texto-2); animation: iron-pula 1s infinite; }
+.iron-digitando i:nth-child(2) { animation-delay: .15s; }
+.iron-digitando i:nth-child(3) { animation-delay: .3s; }
+@keyframes iron-pula { 0%, 60%, 100% { transform: none; opacity: .5; } 30% { transform: translateY(-4px); opacity: 1; } }
+
+.iron-bot-form { display: flex; gap: 8px; padding: 10px; border-top: 1px solid var(--ib-borda); background: var(--ib-painel); }
+.iron-bot-form input {
+  flex: 1; min-width: 0; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--ib-borda);
+  background: var(--ib-fundo); color: var(--ib-texto); font: inherit; font-size: 14px;
+}
+.iron-bot-form input:focus { outline: none; border-color: var(--ib-lima); }
+.iron-bot-form button {
+  border: 0; border-radius: 10px; width: 42px; background: var(--ib-lima); color: #0f1115;
+  font-size: 16px; font-weight: 700; cursor: pointer;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .iron-bot-botao, .iron-bot-janela, .iron-bot-balao, .iron-digitando i { animation: none; }
+}
+@media (max-width: 480px) {
+  .iron-bot { left: 12px; bottom: 12px; }
+  .iron-bot-botao { width: 58px; height: 58px; }
+  .iron-bot-janela, .iron-bot-balao { bottom: 72px; }
+  .iron-bot-janela { width: calc(100vw - 24px); height: min(520px, calc(100vh - 100px)); }
+}

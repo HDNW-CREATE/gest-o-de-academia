@@ -1,4 +1,5 @@
 {% extends "academia/base.html" %}
+{% load static %}
 {% block titulo %}Painel{% endblock %}
 {% block conteudo %}
 <header class="topo">
@@ -13,6 +14,26 @@
     <a href="{% url 'novo' 'alunos' %}" class="btn">+ Novo aluno</a>
   </div>
 </header>
+
+<section class="hero-mascote">
+  <div class="hero-texto">
+    <p class="hero-tag">Supere seus limites</p>
+    <h2>Fala, campeão! Eu sou o <span>Iron</span>, mascote da IronFit</h2>
+    <p>
+      {% if pagamentos_pendentes %}Tem <b>{{ pagamentos_pendentes }} pagamento{{ pagamentos_pendentes|pluralize }} em aberto</b>{% else %}Os pagamentos estão <b>em dia</b>{% endif %}
+      e {% if equip_manutencao %}<b>{{ equip_manutencao }} máquina{{ equip_manutencao|pluralize }} em manutenção</b>{% else %}<b>todas as máquinas funcionando</b>{% endif %}.
+      Precisa cadastrar algo? É só falar comigo.
+    </p>
+    <div class="hero-acoes">
+      <button type="button" class="btn" data-abrir-iron>💬 Falar com o Iron</button>
+      <a href="{% url 'novo' 'equipamentos' %}" class="btn btn-sec">+ Nova máquina</a>
+    </div>
+  </div>
+  <picture>
+    <source srcset="{% static 'academia/img/mascote.webp' %}" type="image/webp">
+    <img src="{% static 'academia/img/mascote.png' %}" alt="Iron, o macaco mascote da IronFit, apontando e segurando um halter" class="hero-img" width="605" height="640">
+  </picture>
+</section>
 
 <section class="cards">
   <a href="{% url 'listar' 'alunos' %}" class="card destaque">

@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>{% block titulo %}Gestão de Academia{% endblock %} | IronFit</title>
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏋️</text></svg>">
+  <link rel="icon" type="image/png" href="{% static 'academia/img/mascote-rosto.png' %}">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="{% static 'academia/style.css' %}">
@@ -13,12 +13,12 @@
   <input type="checkbox" id="menu-toggle" class="menu-toggle" aria-hidden="true">
 
   <header class="barra-mobile">
-    <a href="{% url 'painel' %}" class="logo">IRON<span>FIT</span></a>
+    <a href="{% url 'painel' %}" class="logo logo-com-mascote"><img src="{% static 'academia/img/mascote-rosto.png' %}" alt="" class="logo-mascote" width="34" height="34">IRON<span>FIT</span></a>
     <label for="menu-toggle" class="hamburguer" aria-label="Abrir menu"><span></span><span></span><span></span></label>
   </header>
 
   <aside class="sidebar">
-    <a href="{% url 'painel' %}" class="logo">IRON<span>FIT</span></a>
+    <a href="{% url 'painel' %}" class="logo logo-com-mascote"><img src="{% static 'academia/img/mascote-rosto.png' %}" alt="" class="logo-mascote" width="44" height="44">IRON<span>FIT</span></a>
     <p class="logo-sub">Gestão de Academia</p>
     <nav>
       <a href="{% url 'painel' %}" class="menu-item {% if not slug %}ativo{% endif %}"><span class="menu-ico">📊</span> Painel</a>
@@ -46,5 +46,6 @@
     {% block conteudo %}{% endblock %}
     <footer>IFMT Campus Várzea Grande · Gestão de Academia · Python + Django</footer>
   </main>
+  {% include "academia/_chatbot.html" %}
 </body>
 </html>
