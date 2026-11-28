@@ -148,7 +148,7 @@ WHITENOISE_USE_FINDERS = True
 import warnings  # noqa: E402
 
 # sem "collectstatic" a pasta staticfiles/ não existe; o aviso do WhiteNoise sobre isso é esperado
-warnings.filterwarnings("ignore", message="No directory at", module="whitenoise.base")
+warnings.filterwarnings("ignore", message="No directory at")
 
 
 # Email

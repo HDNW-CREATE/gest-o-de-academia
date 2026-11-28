@@ -10,7 +10,8 @@ No seu computador nada muda: sem a variável `DATABASE_URL`, o projeto continua 
 
 | Arquivo | Para quê |
 |---|---|
-| `vercel.json` | diz à Vercel que o site é o Django em `GestaoAcademia/GestaoAcademia/wsgi.py` |
+| `api/index.py` | ponto de entrada: a Vercel roda este arquivo, que carrega o Django |
+| `vercel.json` | manda todas as URLs do site para `api/index.py` |
 | `.vercelignore` | não envia `.venv`, caches e afins |
 | `requirements.txt` | Django + `whitenoise` (CSS/imagens) + `dj-database-url` e `psycopg` (Postgres) |
 | `settings.py` | lê `DATABASE_URL`, libera `*.vercel.app` e serve os arquivos estáticos |
@@ -67,6 +68,11 @@ Em **Deployments**, abra o último deploy → **⋯ → Redeploy**. Pronto: o si
 A partir daí, todo `git push` na branch `main` publica sozinho.
 
 ## Problemas comuns
+
+- **"404 NOT_FOUND" da Vercel (página branca em inglês)** → a Vercel não achou o Python.
+  Em **Settings → Build and Deployment** confira: *Framework Preset* = **Other**,
+  *Root Directory* **vazio** (raiz do repositório) e *Output Directory* desligado.
+  Depois faça **Redeploy** do commit mais recente.
 
 - **Erro 500 / "relation does not exist"** → faltou o passo 4 (`migrate`).
 - **Erro 400 (Bad Request)** → usando um domínio próprio? Adicione-o em
