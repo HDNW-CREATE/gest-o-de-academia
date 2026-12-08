@@ -7,7 +7,7 @@ Como usar o sistema Gestão de Academia (IronFit), tela por tela.
 | Perfil | E-mail | Senha | Vai para |
 |---|---|---|---|
 | Administrador | `admin@ironfit.com` | `IronFit@2026` | Gestão (`/gestao/`) |
-| Aluno (Bruno Costa) | `bruno@email.com` | `Aluno@2026` | Área do Aluno (`/aluno/`) |
+| Aluno (Bruno Costa) | `usuario@gmail.com` | `123` | Área do Aluno (`/aluno/`) |
 
 São senhas só de demonstração (não são senhas reais de ninguém). Para testar o cadastro
 de um aluno novo, use o e-mail de outro aluno de exemplo, como `mariana@email.com`,

@@ -58,7 +58,7 @@ O banco `db.sqlite3` do repositório já vem com estas contas (criadas pelo coma
 | Perfil | E-mail | Senha |
 |---|---|---|
 | Administrador | `admin@ironfit.com` | `IronFit@2026` |
-| Aluno (Bruno Costa) | `bruno@email.com` | `Aluno@2026` |
+| Aluno (Bruno Costa) | `usuario@gmail.com` | `123` |
 
 Para testar o cadastro, use o e-mail de outro aluno de exemplo, como `mariana@email.com`.
 

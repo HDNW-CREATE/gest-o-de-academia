@@ -4,7 +4,7 @@ Uso:  python manage.py popular
 
 Também cria as contas de teste (mesmo se o banco já tiver dados):
   - administrador: admin@ironfit.com / IronFit@2026   (vai para /gestao/)
-  - aluno:         bruno@email.com   / Aluno@2026     (vai para /aluno/)
+  - aluno:         usuario@gmail.com / 123            (vai para /aluno/)
 """
 from datetime import date, time, timedelta
 from decimal import Decimal
@@ -20,7 +20,7 @@ from GestaoAcademiaAPP.models import (Aluno, Aula, AvaliacaoFisica, Cargo, Ender
 
 # Contas de teste (senhas só de exemplo: troque-as num sistema de verdade)
 ADMIN_EMAIL, ADMIN_SENHA = "admin@ironfit.com", "IronFit@2026"
-ALUNO_EMAIL, ALUNO_SENHA = "bruno@email.com", "Aluno@2026"
+ALUNO_EMAIL, ALUNO_SENHA = "usuario@gmail.com", "123"
 
 
 class Command(BaseCommand):
@@ -124,7 +124,7 @@ class Command(BaseCommand):
 
         # Endereco -> Aluno
         dados_alunos = [
-            ("Bruno Costa", "111.222.333-44", date(2005, 3, 12), "bruno@email.com", ("Rua das Flores, 10", "Centro", "Várzea Grande", "MT")),
+            ("Bruno Costa", "111.222.333-44", date(2005, 3, 12), "usuario@gmail.com", ("Rua das Flores, 10", "Centro", "Várzea Grande", "MT")),
             ("Mariana Silva", "222.333.444-55", date(2000, 7, 25), "mariana@email.com", ("Av. do CPA, 200", "CPA I", "Cuiabá", "MT")),
             ("Pedro Santos", "333.444.555-66", date(1998, 11, 5), "pedro@email.com", ("Rua Pres. Kennedy, 30", "Cristo Rei", "Várzea Grande", "MT")),
             ("Larissa Pereira", "444.555.666-77", date(2003, 1, 18), "larissa@email.com", ("Rua 13 de Junho, 45", "Porto", "Cuiabá", "MT")),
