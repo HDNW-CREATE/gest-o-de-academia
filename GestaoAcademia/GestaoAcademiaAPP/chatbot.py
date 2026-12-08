@@ -33,7 +33,43 @@ def _rev(nome, *args):
         return None
 
 
+# Área do Aluno: o Iron leva para as páginas do aluno (só consulta, nada de cadastro).
+# (id usado nas palavras-chave do chatbot.js, rota, texto, ícone, atalho?)
+ACOES_ALUNO = [
+    ("pagamento", "aluno_pagamentos", "Ver meus pagamentos",  "💰", True),
+    ("aula",      "aluno_aulas",      "Ver aulas e horários", "🤸", True),
+    ("presenca",  "aluno_presencas",  "Ver minhas presenças", "✅", True),
+    ("avaliacao", "aluno_avaliacoes", "Ver minhas avaliações", "📏", True),
+    ("matricula", "aluno_matricula",  "Ver minha matrícula",  "📝", False),
+    ("plano",     "aluno_matricula",  "Ver meu plano",        "📋", False),
+    ("horario",   "aluno_aulas",      "Ver grade de horários", "🕒", False),
+    ("turma",     "aluno_aulas",      "Ver turmas",           "👥", False),
+    ("aluno",     "aluno_dados",      "Ver meus dados",       "🧍", False),
+    ("endereco",  "aluno_dados",      "Ver meu endereço",     "🏠", False),
+]
+
+
+def config_aluno():
+    acoes = []
+    for id_, rota, rotulo, icone, atalho in ACOES_ALUNO:
+        url = _rev(rota)
+        acoes.append({"id": id_, "rotulo": rotulo, "icone": icone, "atalho": atalho, "add": url, "lista": url})
+    return {
+        "modo": "aluno",
+        "acoes": acoes,
+        "pendentes": _rev("aluno_pagamentos"),
+        "inicio": _rev("aluno_inicio"),
+        "outro": _rev("aluno_senha"),
+        "outroRotulo": "Trocar minha senha",
+        "boasVindas": "Quer ver seus <b>pagamentos</b>, a <b>grade de aulas</b> ou suas <b>avaliações</b>?",
+        "naoEntendi": "Hmm, não entendi 🤔. Tenta algo como <i>“meus pagamentos”</i>, "
+                      "<i>“horário das aulas”</i> ou <i>“meu IMC”</i>. Ou escolhe aqui:",
+    }
+
+
 def config(request):
+    if request.path.startswith("/aluno/"):
+        return config_aluno()
     no_adm = request.path.startswith("/admin/")
     acoes = []
     for id_, slug, model, rotulo, icone, atalho in ACOES:

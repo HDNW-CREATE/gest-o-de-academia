@@ -1,0 +1,92 @@
+{% extends "academia/base_aluno.html" %}
+{% block titulo %}Avaliações físicas{% endblock %}
+{% block conteudo %}
+<header class="topo">
+  <div>
+    <p class="sobretitulo">Área do Aluno</p>
+    <h1>📏 Avaliações físicas</h1>
+    <p class="subtitulo">Peso, altura e IMC ao longo do tempo</p>
+  </div>
+</header>
+
+{% if ultima %}
+<section class="cards">
+  <div class="card destaque">
+    <span class="card-rotulo">⚖️ Peso atual</span>
+    <strong>{{ ultima.peso|floatformat:1 }} kg</strong>
+  </div>
+  <div class="card">
+    <span class="card-rotulo">📏 IMC atual</span>
+    <strong>{{ ultima.imc|floatformat:1 }}</strong>
+    <small class="card-info"><span class="selo selo-{{ ultima.classe_selo }}">{{ ultima.classe_texto }}</span></small>
+  </div>
+  <div class="card">
+    <span class="card-rotulo">📈 Variação de peso</span>
+    {% if variacao %}
+      <strong>{{ variacao.sinal }}{{ variacao.valor|floatformat:1 }} kg</strong>
+      <small class="card-info">desde {{ variacao.desde|date:"d/m/Y" }}</small>
+    {% else %}
+      <strong>—</strong>
+      <small class="card-info">precisa de 2 avaliações</small>
+    {% endif %}
+  </div>
+  <div class="card">
+    <span class="card-rotulo">🗓️ Última avaliação</span>
+    <strong>{{ ultima.data_avaliacao|date:"d/m" }}</strong>
+    <small class="card-info">com {{ ultima.instrutor }}</small>
+  </div>
+</section>
+
+<section class="duas-colunas">
+  <div class="painel-box">
+    <div class="box-topo"><h2>Evolução do peso (kg)</h2></div>
+    <div class="grafico-barras" role="img" aria-label="Peso em cada avaliação">
+      {% for b in barras %}
+        <div class="barra-col" title="{{ b.rotulo }}: {{ b.valor|floatformat:1 }} kg">
+          <span class="barra-valor">{{ b.valor|floatformat:1 }}</span>
+          <div class="barra-trilho"><div class="barra {% if forloop.last %}atual{% endif %}" style="height: {{ b.altura }}%"></div></div>
+          <span class="barra-rotulo">{{ b.rotulo }}</span>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+  <div class="painel-box">
+    <div class="box-topo"><h2>IMC em cada avaliação</h2><span class="texto-2">normal: 18,5 a 24,9</span></div>
+    <ul class="barras-h">
+      {% for i in imcs %}
+        <li class="imc-{{ i.selo }}">
+          <div class="barras-h-topo"><span>{{ i.rotulo }}</span><strong>{{ i.valor|floatformat:1 }}</strong></div>
+          <div class="barras-h-trilho"><div style="width: {{ i.largura }}%"></div></div>
+        </li>
+      {% endfor %}
+    </ul>
+  </div>
+</section>
+
+<section class="bloco">
+  <h2 class="titulo-secao">Todas as avaliações</h2>
+  <div class="tabela-box">
+    <table>
+      <thead><tr><th>Data</th><th>Peso</th><th>Altura</th><th>IMC</th><th>Classificação</th><th>Instrutor</th></tr></thead>
+      <tbody>
+        {% for a in avaliacoes %}
+          <tr>
+            <td>{{ a.data_avaliacao|date:"d/m/Y" }}</td>
+            <td class="num">{{ a.peso|floatformat:1 }} kg</td>
+            <td class="num">{{ a.altura|floatformat:2 }} m</td>
+            <td class="num"><b>{{ a.imc|floatformat:1 }}</b></td>
+            <td><span class="selo selo-{{ a.classe_selo }}">{{ a.classe_texto }}</span></td>
+            <td>{{ a.instrutor }}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% else %}
+<div class="painel-box vazio-box">
+  <span class="vazio-ico">📏</span>
+  <p>Você ainda não fez avaliação física. Agende com um instrutor na recepção!</p>
+</div>
+{% endif %}
+{% endblock %}

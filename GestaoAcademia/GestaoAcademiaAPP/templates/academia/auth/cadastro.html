@@ -1,0 +1,21 @@
+{% extends "academia/auth/base_auth.html" %}
+{% block titulo %}Criar conta{% endblock %}
+{% block conteudo %}
+<h1>Criar conta</h1>
+<p class="subtitulo">Use o mesmo e-mail que você deu na recepção. Criou, já entra. 🦍</p>
+
+<form method="post" action="{% url 'cadastro' %}" class="auth-form" novalidate>
+  {% csrf_token %}
+  {% if form.non_field_errors %}
+    <div class="alerta alerta-error" role="alert">{% for e in form.non_field_errors %}{{ e }}{% endfor %}</div>
+  {% endif %}
+  {% include "academia/auth/_campo.html" with campo=form.email %}
+  {% include "academia/auth/_campo.html" with campo=form.senha1 %}
+  {% include "academia/auth/_campo.html" with campo=form.senha2 %}
+  <button type="submit" class="btn btn-largo">Criar minha conta</button>
+</form>
+
+<div class="auth-rodape">
+  <p>Já tem conta? <a href="{% url 'entrar' %}">Entrar</a></p>
+</div>
+{% endblock %}

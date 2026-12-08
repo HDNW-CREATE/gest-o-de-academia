@@ -4,7 +4,7 @@
 <div class="iron-bot" id="iron-bot" data-rosto="{% static 'academia/img/mascote-rosto.png' %}">
   <div class="iron-bot-balao" id="iron-bot-balao" hidden>
     <button type="button" class="iron-bot-balao-fechar" aria-label="Fechar aviso">×</button>
-    <p><b>E aí! Eu sou o Iron 💪</b> Quer adicionar um aluno, uma máquina ou outra coisa?</p>
+    <p><b>E aí! Eu sou o Iron 💪</b> {% if iron_bot.modo == "aluno" %}Quer ver seus pagamentos, aulas ou avaliações?{% else %}Quer adicionar um aluno, uma máquina ou outra coisa?{% endif %}</p>
   </div>
 
   <section class="iron-bot-janela" id="iron-bot-janela" role="dialog" aria-label="Assistente Iron" hidden>
@@ -28,4 +28,4 @@
     <span class="iron-bot-ponto" aria-hidden="true"></span>
   </button>
 </div>
-<script src="{% static 'academia/chatbot.js' %}?v=2" defer></script>
+<script src="{% static 'academia/chatbot.js' %}?v=3" defer></script>

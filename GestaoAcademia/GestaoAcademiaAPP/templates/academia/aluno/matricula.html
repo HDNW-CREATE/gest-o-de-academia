@@ -1,0 +1,80 @@
+{% extends "academia/base_aluno.html" %}
+{% block titulo %}Matrícula e plano{% endblock %}
+{% block conteudo %}
+<header class="topo">
+  <div>
+    <p class="sobretitulo">Área do Aluno</p>
+    <h1>📝 Matrícula e plano</h1>
+    <p class="subtitulo">Seu plano na IronFit e o período da matrícula</p>
+  </div>
+</header>
+
+{% if matricula %}
+<section class="cards">
+  <div class="card destaque">
+    <span class="card-rotulo">📋 Plano</span>
+    <strong>{{ matricula.plano.nome }}</strong>
+  </div>
+  <div class="card">
+    <span class="card-rotulo">💰 Valor mensal</span>
+    <strong>{{ valor_mensal }}</strong>
+  </div>
+  <div class="card">
+    <span class="card-rotulo">⏱️ Duração</span>
+    <strong>{{ matricula.plano.duracao_meses }} {% if matricula.plano.duracao_meses == 1 %}mês{% else %}meses{% endif %}</strong>
+    <small class="card-info">total do plano: {{ valor_total }}</small>
+  </div>
+  <div class="card">
+    <span class="card-rotulo">📌 Status</span>
+    <span class="card-selo"><span class="selo selo-{{ matricula_selo }}">{{ matricula.get_status_display }}</span></span>
+  </div>
+</section>
+
+<section class="painel-box">
+  <div class="box-topo"><h2>Período da matrícula</h2><span class="texto-2">Matrícula nº {{ matricula.id_matricula }}</span></div>
+  <dl class="dados-lista">
+    <div><dt>Início</dt><dd>{{ matricula.data_inicio|date:"d/m/Y" }}</dd></div>
+    <div><dt>Fim</dt><dd>{{ matricula.data_fim|date:"d/m/Y"|default:"Sem data de fim" }}</dd></div>
+    {% if dias_restantes is not None %}
+      <div><dt>Situação</dt><dd>{% if dias_restantes > 0 %}faltam <b>{{ dias_restantes }} dia{{ dias_restantes|pluralize }}</b>{% elif dias_restantes == 0 %}termina <b>hoje</b>{% else %}terminou há {{ dias_desde_fim }} dia{{ dias_desde_fim|pluralize }}{% endif %}</dd></div>
+    {% endif %}
+  </dl>
+  {% if progresso is not None %}
+    <div class="progresso" role="img" aria-label="{{ progresso }}% do período da matrícula já passou">
+      <div class="barras-h-topo"><span>Andamento do plano</span><strong>{{ progresso }}%</strong></div>
+      <div class="barras-h-trilho"><div style="width: {{ progresso }}%"></div></div>
+    </div>
+  {% endif %}
+</section>
+
+{% if historico|length > 1 %}
+<section class="bloco">
+  <h2 class="titulo-secao">Histórico de matrículas</h2>
+  <div class="tabela-box">
+    <table>
+      <thead><tr><th>Plano</th><th>Valor mensal</th><th>Início</th><th>Fim</th><th>Status</th></tr></thead>
+      <tbody>
+        {% for h in historico %}
+          <tr>
+            <td>{{ h.obj.plano.nome }}</td>
+            <td class="num">{{ h.valor }}</td>
+            <td>{{ h.obj.data_inicio|date:"d/m/Y" }}</td>
+            <td>{{ h.obj.data_fim|date:"d/m/Y"|default:"—" }}</td>
+            <td><span class="selo selo-{{ h.selo }}">{{ h.obj.get_status_display }}</span></td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endif %}
+
+{% else %}
+<div class="painel-box vazio-box">
+  <span class="vazio-ico">📝</span>
+  <p>Você ainda não tem matrícula. Procure a recepção para escolher seu plano.</p>
+</div>
+{% endif %}
+
+<p class="nota">Quer mudar de plano ou trancar a matrícula? Fale com a recepção. 🙂</p>
+{% endblock %}

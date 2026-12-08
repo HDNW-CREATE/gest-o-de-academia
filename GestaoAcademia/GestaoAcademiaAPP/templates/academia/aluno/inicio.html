@@ -1,0 +1,90 @@
+{% extends "academia/base_aluno.html" %}
+{% load static %}
+{% block titulo %}Início{% endblock %}
+{% block conteudo %}
+<header class="topo">
+  <div>
+    <p class="sobretitulo">{{ hoje|date:"l, d \d\e F" }}</p>
+    <h1>Olá, {{ primeiro_nome }}!</h1>
+    <p class="subtitulo">Aqui está o resumo do seu treino na IronFit</p>
+  </div>
+</header>
+
+<section class="hero-mascote">
+  <div class="hero-texto">
+    <p class="hero-tag">Supere seus limites</p>
+    <h2>Bora treinar, <span>{{ primeiro_nome }}</span>? 💪</h2>
+    <p>
+      {% if pag.tem_aberto %}Você tem <b>{{ pag.total_aberto }} em aberto</b>. Passe na recepção para acertar.
+      {% else %}Seus pagamentos estão <b>em dia</b>. 🎉{% endif %}
+      {% if presentes_mes %}Neste mês você já treinou <b>{{ presentes_mes }} vez{{ presentes_mes|pluralize:"es" }}</b>.
+      {% else %}Ainda não tem presença neste mês. Que tal começar hoje?{% endif %}
+    </p>
+    <div class="hero-acoes">
+      <a href="{% url 'aluno_aulas' %}" class="btn">🤸 Ver aulas</a>
+      <button type="button" class="btn btn-sec" data-abrir-iron>💬 Falar com o Iron</button>
+    </div>
+  </div>
+  <picture>
+    <source srcset="{% static 'academia/img/mascote.webp' %}" type="image/webp">
+    <img src="{% static 'academia/img/mascote.png' %}" alt="Iron, o macaco mascote da IronFit" class="hero-img" width="605" height="640">
+  </picture>
+</section>
+
+<section class="cards">
+  <a href="{% url 'aluno_matricula' %}" class="card destaque">
+    <span class="card-rotulo">📋 Plano atual</span>
+    <strong>{% if matricula %}{{ matricula.plano.nome }}{% else %}—{% endif %}</strong>
+  </a>
+  <a href="{% url 'aluno_matricula' %}" class="card">
+    <span class="card-rotulo">📝 Matrícula</span>
+    {% if matricula %}
+      <span class="card-selo"><span class="selo selo-{{ matricula_selo }}">{{ matricula.get_status_display }}</span></span>
+      <small class="card-info">desde {{ matricula.data_inicio|date:"d/m/Y" }}</small>
+    {% else %}
+      <span class="card-selo"><span class="selo selo-neutro">Sem matrícula</span></span>
+    {% endif %}
+  </a>
+  <a href="{% url 'aluno_pagamentos' %}" class="card {% if pag.tem_aberto %}alerta-card{% endif %}">
+    <span class="card-rotulo">{% if pag.tem_aberto %}⏳ Valor em aberto{% else %}💰 Próximo pagamento{% endif %}</span>
+    {% if pag.tem_aberto %}
+      <strong>{{ pag.total_aberto }}</strong>
+      <small class="card-info">desde {{ pag.proximo.data|date:"d/m/Y" }} · <span class="selo selo-{{ pag.proximo.selo }}">{{ pag.proximo.status }}</span></small>
+    {% elif pag.proximo %}
+      <strong>{{ pag.proximo.valor }}</strong>
+      <small class="card-info">previsto para {{ pag.proximo.data|date:"d/m/Y" }}</small>
+    {% else %}
+      <strong>—</strong>
+    {% endif %}
+  </a>
+  <a href="{% url 'aluno_presencas' %}" class="card">
+    <span class="card-rotulo">✅ Presenças em {{ nome_mes }}</span>
+    <strong>{{ presentes_mes }}</strong>
+    {% if faltas_mes %}<small class="card-info">{{ faltas_mes }} falta{{ faltas_mes|pluralize }}</small>{% endif %}
+  </a>
+  <a href="{% url 'aluno_avaliacoes' %}" class="card">
+    <span class="card-rotulo">📏 Último IMC</span>
+    {% if ultima %}
+      <strong>{{ ultima.imc|floatformat:1 }}</strong>
+      <small class="card-info"><span class="selo selo-{{ imc_selo }}">{{ imc_texto }}</span></small>
+    {% else %}
+      <strong>—</strong>
+      <small class="card-info">sem avaliação ainda</small>
+    {% endif %}
+  </a>
+</section>
+
+<section class="painel-box">
+  <div class="box-topo"><h2>Próximas aulas da academia</h2><a href="{% url 'aluno_aulas' %}">ver grade →</a></div>
+  <ul class="lista-simples">
+    {% for aula in proximas_aulas %}
+      <li>
+        <div class="data-bloco"><b>{{ aula.data|date:"d" }}</b><small>{{ aula.data|date:"M" }}</small></div>
+        <div><strong>{{ aula.turma.nome }}</strong><span>{{ aula.data|date:"l" }} · {{ aula.horario.hora_inicio|time:"H:i" }}–{{ aula.horario.hora_fim|time:"H:i" }} · {{ aula.turma.instrutor }}</span></div>
+      </li>
+    {% empty %}
+      <li class="vazio">Nenhuma aula agendada por enquanto.</li>
+    {% endfor %}
+  </ul>
+</section>
+{% endblock %}

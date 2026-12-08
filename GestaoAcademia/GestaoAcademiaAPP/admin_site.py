@@ -6,8 +6,11 @@ Site do ADM (/admin/) personalizado para a academia.
 """
 from datetime import date
 
-from django.contrib import admin
+from django.contrib import admin, messages
+from django.contrib.auth import REDIRECT_FIELD_NAME
+from django.contrib.auth.views import redirect_to_login
 from django.db.models import Sum
+from django.shortcuts import redirect
 from django.urls import NoReverseMatch, reverse
 
 from .registry import ENTIDADES, ICONES_GRUPO
@@ -20,6 +23,20 @@ class AcademiaAdminSite(admin.AdminSite):
     site_title = "IronFit ADM"
     index_title = "Painel do administrador"
     index_template = "admin/academia_index.html"
+
+    # ------------------------------------------------------------------
+    # Login: todos entram pela tela única /entrar/ (e-mail e senha).
+    # Aluno logado que tenta abrir o ADM volta para a área dele.
+    # ------------------------------------------------------------------
+    def login(self, request, extra_context=None):
+        user = request.user
+        if user.is_authenticated and not user.is_staff:
+            messages.error(request, "Essa área é só para a equipe da academia.")
+            return redirect("aluno_inicio")
+        if not user.is_authenticated:
+            destino = request.GET.get(REDIRECT_FIELD_NAME) or reverse("admin:index", current_app=self.name)
+            return redirect_to_login(destino, reverse("entrar"))
+        return super().login(request, extra_context)
 
     # ------------------------------------------------------------------
     # Menu agrupado por área (usado na página inicial e no menu lateral)

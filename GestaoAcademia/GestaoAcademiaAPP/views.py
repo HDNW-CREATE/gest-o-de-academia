@@ -9,6 +9,7 @@ from django.forms import modelform_factory
 from django.http import Http404
 from django.shortcuts import get_object_or_404, redirect, render
 
+from .acesso import staff_required
 from .models import (Aluno, Aula, Equipamento, Horario, Instrutor,
                      Matricula, Pagamento, Plano, Presenca, Turma)
 from .registry import ENTIDADES
@@ -22,7 +23,8 @@ def _config(slug):
 
 def _form_class(model):
     """Cria um formulário automático para o model, com widgets de data/hora."""
-    campos = [f.name for f in model._meta.fields if not f.primary_key and f.name != "imc"]
+    # "imc" é calculado sozinho e "usuario" (conta do aluno) é criado pelo próprio aluno em /cadastro/
+    campos = [f.name for f in model._meta.fields if not f.primary_key and f.name not in ("imc", "usuario")]
     campos += [f.name for f in model._meta.many_to_many]
 
     def widget(field, **kwargs):
@@ -125,6 +127,7 @@ def _meses_anteriores(hoje, quantidade):
 NOMES_MES = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"]
 
 
+@staff_required
 def painel(request):
     hoje = date.today()
     pagos = Pagamento.objects.filter(status="PAGO")
@@ -170,6 +173,7 @@ def painel(request):
 
 # ---------------- CRUD genérico ----------------
 
+@staff_required
 def listar(request, slug):
     cfg = _config(slug)
     model = cfg["model"]
@@ -213,6 +217,7 @@ def listar(request, slug):
     })
 
 
+@staff_required
 def formulario(request, slug, pk=None):
     cfg = _config(slug)
     model = cfg["model"]
@@ -235,6 +240,7 @@ def formulario(request, slug, pk=None):
     })
 
 
+@staff_required
 def excluir(request, slug, pk):
     cfg = _config(slug)
     model = cfg["model"]

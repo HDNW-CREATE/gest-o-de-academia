@@ -1,0 +1,25 @@
+{% extends "academia/base_aluno.html" %}
+{% block titulo %}Trocar senha{% endblock %}
+{% block conteudo %}
+<header class="topo">
+  <div>
+    <a href="{% url 'aluno_dados' %}" class="voltar">← Meus dados</a>
+    <h1>🔒 Trocar senha</h1>
+    <p class="subtitulo">Digite a senha atual e escolha uma nova</p>
+  </div>
+</header>
+
+<form method="post" class="formulario formulario-estreito" novalidate>
+  {% csrf_token %}
+  {% if form.non_field_errors %}<div class="alerta alerta-error">{% for e in form.non_field_errors %}{{ e }}{% endfor %}</div>{% endif %}
+  <div class="campos campos-1">
+    {% include "academia/auth/_campo.html" with campo=form.old_password %}
+    {% include "academia/auth/_campo.html" with campo=form.new_password1 %}
+    {% include "academia/auth/_campo.html" with campo=form.new_password2 %}
+  </div>
+  <div class="form-acoes">
+    <button type="submit" class="btn">Salvar nova senha</button>
+    <a href="{% url 'aluno_dados' %}" class="btn btn-sec">Cancelar</a>
+  </div>
+</form>
+{% endblock %}

@@ -12,6 +12,7 @@ As 15 classes seguem o Diagrama de Classes do documento "Gestão de Academia"
 """
 from decimal import Decimal
 
+from django.conf import settings
 from django.db import models
 
 
@@ -237,6 +238,10 @@ class Aluno(models.Model):
     email = models.EmailField("e-mail")
     endereco = models.OneToOneField(Endereco, on_delete=models.PROTECT, related_name="aluno",
                                     db_column="id_endereco")
+    # Conta de acesso à Área do Aluno (criada pelo próprio aluno em /cadastro/)
+    usuario = models.OneToOneField(settings.AUTH_USER_MODEL, on_delete=models.SET_NULL,
+                                   null=True, blank=True, related_name="aluno",
+                                   verbose_name="conta de acesso")
 
     class Meta:
         verbose_name = "aluno"

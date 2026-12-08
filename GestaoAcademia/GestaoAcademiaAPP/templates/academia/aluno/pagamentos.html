@@ -1,0 +1,50 @@
+{% extends "academia/base_aluno.html" %}
+{% block titulo %}Pagamentos{% endblock %}
+{% block conteudo %}
+<header class="topo">
+  <div>
+    <p class="sobretitulo">Área do Aluno</p>
+    <h1>💰 Pagamentos</h1>
+    <p class="subtitulo">Histórico das suas mensalidades</p>
+  </div>
+</header>
+
+<section class="cards">
+  <div class="card {% if pag.tem_aberto %}alerta-card{% else %}destaque{% endif %}">
+    <span class="card-rotulo">⏳ Total em aberto</span>
+    <strong>{{ pag.total_aberto }}</strong>
+    <small class="card-info">{% if pag.tem_aberto %}{{ pag.qtd_aberto }} pagamento{{ pag.qtd_aberto|pluralize }} pendente{{ pag.qtd_aberto|pluralize }}{% else %}tudo em dia 🎉{% endif %}</small>
+  </div>
+  {% if pag.proximo %}
+  <div class="card">
+    <span class="card-rotulo">📅 {% if pag.proximo.previsto %}Próximo vencimento{% else %}Mais antigo em aberto{% endif %}</span>
+    <strong>{{ pag.proximo.data|date:"d/m" }}</strong>
+    <small class="card-info">{{ pag.proximo.valor }} · <span class="selo selo-{{ pag.proximo.selo }}">{{ pag.proximo.status }}</span></small>
+  </div>
+  {% endif %}
+  <div class="card">
+    <span class="card-rotulo">✅ Total já pago</span>
+    <strong>{{ total_pago }}</strong>
+  </div>
+</section>
+
+<div class="tabela-box">
+  <table>
+    <thead><tr><th>Data</th><th>Plano</th><th>Valor</th><th>Status</th></tr></thead>
+    <tbody>
+      {% for p in pagamentos %}
+        <tr>
+          <td>{{ p.obj.data_pagamento|date:"d/m/Y" }}</td>
+          <td>{{ p.obj.matricula.plano.nome }}</td>
+          <td class="num">{{ p.valor }}</td>
+          <td><span class="selo selo-{{ p.selo }}">{{ p.obj.get_status_display }}</span></td>
+        </tr>
+      {% empty %}
+        <tr><td colspan="4" class="vazio"><div class="vazio-box"><span class="vazio-ico">💰</span><p>Nenhum pagamento registrado ainda.</p></div></td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+
+<p class="nota">Os pagamentos são feitos e lançados na recepção. Se algo estiver errado, avise a equipe.</p>
+{% endblock %}

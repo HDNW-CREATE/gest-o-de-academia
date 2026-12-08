@@ -1,0 +1,43 @@
+{% extends "academia/base_aluno.html" %}
+{% block titulo %}Aulas e horários{% endblock %}
+{% block conteudo %}
+<header class="topo">
+  <div>
+    <p class="sobretitulo">Área do Aluno</p>
+    <h1>🤸 Aulas e horários</h1>
+    <p class="subtitulo">Grade semanal das turmas e as próximas aulas agendadas</p>
+  </div>
+</header>
+
+<h2 class="titulo-secao">Grade da semana</h2>
+<section class="grade-semana">
+  {% for dia in grade %}
+    <div class="grade-dia {% if dia.hoje %}hoje{% endif %}">
+      <h3>{{ dia.nome }}{% if dia.hoje %} <span class="selo selo-ok">Hoje</span>{% endif %}</h3>
+      {% for h in dia.horarios %}
+        <div class="grade-aula">
+          <b>{{ h.hora_inicio|time:"H:i" }}–{{ h.hora_fim|time:"H:i" }}</b>
+          <strong>{{ h.turma.nome }}</strong>
+          <span>{{ h.turma.modalidade }} · {{ h.turma.instrutor }}</span>
+        </div>
+      {% empty %}
+        <p class="grade-vazio">Sem aulas · dia livre 😴</p>
+      {% endfor %}
+    </div>
+  {% endfor %}
+</section>
+
+<section class="painel-box bloco">
+  <div class="box-topo"><h2>Próximas aulas agendadas</h2></div>
+  <ul class="lista-simples">
+    {% for aula in proximas_aulas %}
+      <li>
+        <div class="data-bloco"><b>{{ aula.data|date:"d" }}</b><small>{{ aula.data|date:"M" }}</small></div>
+        <div><strong>{{ aula.turma.nome }}</strong><span>{{ aula.data|date:"l" }} · {{ aula.horario.hora_inicio|time:"H:i" }}–{{ aula.horario.hora_fim|time:"H:i" }} · {{ aula.turma.instrutor }}</span></div>
+      </li>
+    {% empty %}
+      <li class="vazio">Nenhuma aula agendada por enquanto.</li>
+    {% endfor %}
+  </ul>
+</section>
+{% endblock %}

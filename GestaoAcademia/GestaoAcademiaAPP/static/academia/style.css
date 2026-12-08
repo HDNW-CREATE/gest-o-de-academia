@@ -393,3 +393,126 @@ th.id, td.id { width: 56px; }
   .hero-img { width: 160px; margin: 0 auto -30px; }
   .hero-texto h2 { font-size: 30px; }
 }
+
+/* =====================================================================
+   Login, cadastro e Área do Aluno
+   ===================================================================== */
+
+/* ---------- Usuário logado + Sair (fim do menu lateral) ---------- */
+.menu-usuario { margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--borda); }
+.menu-usuario-nome {
+  display: flex; flex-wrap: wrap; align-items: center; padding: 0 12px 8px;
+  font-size: 13px; font-weight: 600; color: var(--texto); overflow-wrap: anywhere;
+}
+.menu-usuario-nome small { flex-basis: 100%; padding-left: 26px; color: var(--texto-2); font-size: 11px; font-weight: 500; }
+.menu-sair { width: 100%; text-align: left; background: none; border: 0; cursor: pointer; font-family: inherit; }
+.menu-sair:hover { color: var(--perigo); }
+
+/* ---------- Pequenos utilitários ---------- */
+.texto-2 { color: var(--texto-2); font-size: 13px; }
+.nota { color: var(--texto-2); font-size: 13px; margin-top: 18px; }
+.bloco { margin-top: 22px; }
+.titulo-secao { margin: 0 0 12px; }
+.card-selo { display: block; margin-top: 12px; }
+.card-info { display: block; margin-top: 6px; color: var(--texto-2); font-size: 12px; }
+.card.destaque .card-info { color: #333; }
+.card .selo { vertical-align: middle; }
+
+/* Lista "rótulo: valor" (Meus dados, Matrícula) */
+.dados-lista { display: flex; flex-direction: column; }
+.dados-lista > div { display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--borda); }
+.dados-lista > div:last-child { border-bottom: none; }
+.dados-lista dt { color: var(--texto-2); font-size: 13px; }
+.dados-lista dd { font-weight: 600; text-align: right; overflow-wrap: anywhere; }
+.progresso { margin-top: 14px; }
+
+/* IMC: barra na cor da classificação */
+.barras-h li.imc-aviso .barras-h-trilho div { background: var(--aviso); }
+.barras-h li.imc-perigo .barras-h-trilho div { background: var(--perigo); }
+
+/* Grade semanal de aulas */
+.grade-semana { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 12px; margin-bottom: 6px; }
+.grade-dia { background: var(--painel); border: 1px solid var(--borda); border-radius: var(--raio); padding: 16px; }
+.grade-dia.hoje { border-color: var(--destaque); box-shadow: 0 0 0 1px var(--destaque) inset; }
+.grade-dia h3 { font-family: "Bebas Neue", sans-serif; font-weight: 400; font-size: 22px; letter-spacing: .5px; margin-bottom: 10px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.grade-aula { display: flex; flex-direction: column; gap: 2px; padding: 10px 12px; border-radius: 9px; background: var(--painel-2); border-left: 3px solid var(--destaque); }
+.grade-aula + .grade-aula { margin-top: 8px; }
+.grade-aula b { color: var(--destaque); font-size: 13px; font-variant-numeric: tabular-nums; }
+.grade-aula span { color: var(--texto-2); font-size: 12px; }
+.grade-vazio { color: var(--texto-2); font-size: 13px; }
+
+/* Formulário de uma coluna (trocar senha) */
+.formulario-estreito { max-width: 480px; }
+.campos-1 { grid-template-columns: 1fr; }
+
+/* ---------- Telas de entrada e cadastro ---------- */
+body.pagina-auth { flex-direction: column; align-items: center; justify-content: center; padding: 24px 16px; }
+.auth {
+  display: grid; grid-template-columns: 1fr 1fr; width: 100%; max-width: 940px;
+  background: var(--painel); border: 1px solid var(--borda); border-radius: calc(var(--raio) * 1.5);
+  overflow: hidden; box-shadow: 0 30px 60px -30px rgba(0,0,0,.8);
+}
+.auth-lado {
+  position: relative; display: flex; flex-direction: column; justify-content: flex-start;
+  padding: 40px 36px 0; overflow: hidden;
+  background: radial-gradient(120% 120% at 0% 0%, rgba(198,244,50,.20), transparent 55%), var(--painel-2);
+  border-right: 1px solid var(--borda);
+}
+.auth-lado .hero-tag { align-self: flex-start; }
+.auth-slogan { font-family: "Bebas Neue", sans-serif; font-size: 44px; line-height: 1; letter-spacing: .5px; max-width: 340px; }
+.auth-slogan span { color: var(--destaque); }
+.auth-mascote { display: block; width: 260px; height: auto; margin: auto auto -30px; padding-top: 24px; filter: drop-shadow(0 14px 26px rgba(0,0,0,.5)); }
+.auth-caixa { padding: 40px 40px 36px; display: flex; flex-direction: column; }
+.auth-logo { padding-left: 0; margin-bottom: 28px; }
+.auth-caixa h1 { font-size: 42px; }
+.auth-form { display: flex; flex-direction: column; gap: 16px; margin-top: 22px; }
+.auth-form .alerta { margin-bottom: 0; }
+.btn-largo { width: 100%; padding: 14px 20px; font-size: 15px; margin-top: 4px; }
+.auth-rodape { margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--borda); color: var(--texto-2); font-size: 14px; }
+.auth-rodape a { color: var(--destaque); font-weight: 600; }
+.auth-rodape a:hover { text-decoration: underline; }
+.alerta-info { background: rgba(108,184,255,.1); color: #6cb8ff; border: 1px solid rgba(108,184,255,.3); }
+body.pagina-auth footer { margin-top: 20px; }
+
+@media (max-width: 760px) {
+  .auth { grid-template-columns: 1fr; }
+  .auth-lado {
+    flex-direction: row; align-items: center; justify-content: space-between; gap: 12px;
+    padding: 20px 20px 0; border-right: 0; border-bottom: 1px solid var(--borda);
+  }
+  .auth-lado .hero-tag { display: none; }
+  .auth-slogan { font-size: 28px; padding-bottom: 20px; }
+  .auth-mascote { width: 110px; margin: 0 0 -14px; padding-top: 0; }
+  .auth-caixa { padding: 24px 20px 28px; }
+  .auth-logo { margin-bottom: 18px; }
+  .auth-caixa h1 { font-size: 36px; }
+}
+
+/* ---------- Atalhos no rodapé (Área do Aluno, celular) ---------- */
+.abas-aluno { display: none; }
+@media (max-width: 860px) {
+  .area-aluno .conteudo { padding-bottom: 96px; }
+  .abas-aluno {
+    display: grid; grid-template-columns: repeat(5, 1fr);
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 35;
+    background: var(--painel); border-top: 1px solid var(--borda);
+    padding: 6px 4px calc(6px + env(safe-area-inset-bottom, 0px));
+  }
+  .abas-aluno a {
+    display: flex; flex-direction: column; align-items: center; gap: 2px;
+    padding: 6px 2px; border-radius: 10px; color: var(--texto-2); font-size: 11px; font-weight: 600;
+  }
+  .abas-aluno a span { font-size: 18px; line-height: 1.2; }
+  .abas-aluno a.ativo { color: var(--destaque); background: rgba(198,244,50,.08); }
+  /* o Iron sobe para não ficar em cima dos atalhos */
+  .area-aluno .iron-bot { bottom: calc(78px + env(safe-area-inset-bottom, 0px)); }
+  .dados-lista > div { flex-direction: column; gap: 2px; }
+  .dados-lista dd { text-align: left; }
+}
+@media (max-width: 480px) {
+  .grade-semana { grid-template-columns: 1fr; }
+}
+
+/* Ajustes finos */
+.hero-texto .hero-tag { color: #111; }  /* o "p" do hero deixava o selo apagado */
+.grade-dia h3 .selo { font-family: "Inter", system-ui, sans-serif; letter-spacing: 0; }

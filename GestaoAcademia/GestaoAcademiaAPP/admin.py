@@ -262,7 +262,10 @@ class AlunoAdmin(BaseAdmin):
         ("Dados pessoais", {"fields": ["nome", ("cpf", "data_nascimento"), "email"]}),
         ("Endereço", {"fields": ["endereco"],
                       "description": "Escolha um endereço já cadastrado ou clique no ＋ para cadastrar um novo."}),
+        ("Área do Aluno", {"fields": ["usuario"],
+                           "description": "A conta é criada pelo próprio aluno em /cadastro/, com o e-mail acima."}),
     ]
+    readonly_fields = ["usuario"]
 
     def get_queryset(self, request):
         return super().get_queryset(request).prefetch_related("matriculas")

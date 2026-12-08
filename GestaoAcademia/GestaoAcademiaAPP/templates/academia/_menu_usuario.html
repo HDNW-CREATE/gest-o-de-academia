@@ -1,0 +1,13 @@
+{# Quem está logado + botão Sair (fim do menu lateral, na gestão e na área do aluno) #}
+{% if user.is_authenticated %}
+<div class="menu-usuario">
+  <p class="menu-usuario-nome" title="{{ user.email }}">
+    <span class="menu-ico">👤</span>{% firstof user.get_short_name user.email user.get_username %}
+    <small>{% if user.is_staff %}Equipe IronFit{% else %}Aluno(a){% endif %}</small>
+  </p>
+  <form method="post" action="{% url 'sair' %}">
+    {% csrf_token %}
+    <button type="submit" class="menu-item menu-sair"><span class="menu-ico">🚪</span> Sair</button>
+  </form>
+</div>
+{% endif %}

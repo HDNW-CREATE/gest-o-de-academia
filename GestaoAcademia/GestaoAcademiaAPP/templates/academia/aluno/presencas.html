@@ -1,0 +1,44 @@
+{% extends "academia/base_aluno.html" %}
+{% block titulo %}Presenças{% endblock %}
+{% block conteudo %}
+<header class="topo">
+  <div>
+    <p class="sobretitulo">Área do Aluno</p>
+    <h1>✅ Presenças</h1>
+    <p class="subtitulo">As aulas em que você esteve (ou faltou)</p>
+  </div>
+</header>
+
+<section class="cards">
+  <div class="card destaque">
+    <span class="card-rotulo">💪 Presenças em {{ nome_mes }}</span>
+    <strong>{{ presentes_mes }}</strong>
+  </div>
+  <div class="card {% if faltas_mes %}alerta-card{% endif %}">
+    <span class="card-rotulo">❌ Faltas em {{ nome_mes }}</span>
+    <strong>{{ faltas_mes }}</strong>
+  </div>
+  <div class="card">
+    <span class="card-rotulo">📈 Frequência geral</span>
+    <strong>{% if frequencia is not None %}{{ frequencia }}%{% else %}—{% endif %}</strong>
+  </div>
+</section>
+
+<div class="tabela-box">
+  <table>
+    <thead><tr><th>Data</th><th>Aula</th><th>Horário</th><th>Situação</th></tr></thead>
+    <tbody>
+      {% for p in presencas %}
+        <tr>
+          <td>{{ p.aula.data|date:"d/m/Y" }}</td>
+          <td>{{ p.aula.turma.nome }}</td>
+          <td>{{ p.aula.horario.hora_inicio|time:"H:i" }}</td>
+          <td>{% if p.presente %}<span class="selo selo-ok">Presente</span>{% else %}<span class="selo selo-perigo">Falta</span>{% endif %}</td>
+        </tr>
+      {% empty %}
+        <tr><td colspan="4" class="vazio"><div class="vazio-box"><span class="vazio-ico">✅</span><p>Nenhuma presença registrada ainda.</p></div></td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

@@ -7,7 +7,7 @@
   <link rel="icon" type="image/png" href="{% static 'academia/img/mascote-rosto.png' %}">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="{% static 'academia/style.css' %}">
+  <link rel="stylesheet" href="{% static 'academia/style.css' %}?v=2">
 </head>
 <body>
   <input type="checkbox" id="menu-toggle" class="menu-toggle" aria-hidden="true">
@@ -32,8 +32,9 @@
           </div>
         </details>
       {% endfor %}
-      <a href="/admin/" class="menu-item menu-admin"><span class="menu-ico">🔐</span> ADM</a>
+      <a href="{% url 'admin:index' %}" class="menu-item menu-admin"><span class="menu-ico">🔐</span> ADM</a>
     </nav>
+    {% include "academia/_menu_usuario.html" %}
   </aside>
   <label for="menu-toggle" class="sombra-menu" aria-hidden="true"></label>
 

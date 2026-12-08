@@ -1,10 +1,15 @@
 """
 Comando para preencher o banco com dados de exemplo.
 Uso:  python manage.py popular
+
+Também cria as contas de teste (mesmo se o banco já tiver dados):
+  - administrador: admin@ironfit.com / IronFit@2026   (vai para /gestao/)
+  - aluno:         bruno@email.com   / Aluno@2026     (vai para /aluno/)
 """
 from datetime import date, time, timedelta
 from decimal import Decimal
 
+from django.contrib.auth import get_user_model
 from django.core.management.base import BaseCommand
 
 from GestaoAcademiaAPP.models import (Aluno, Aula, AvaliacaoFisica, Cargo, Endereco,
@@ -13,14 +18,59 @@ from GestaoAcademiaAPP.models import (Aluno, Aula, AvaliacaoFisica, Cargo, Ender
                              Turma)
 
 
+# Contas de teste (senhas só de exemplo: troque-as num sistema de verdade)
+ADMIN_EMAIL, ADMIN_SENHA = "admin@ironfit.com", "IronFit@2026"
+ALUNO_EMAIL, ALUNO_SENHA = "bruno@email.com", "Aluno@2026"
+
+
 class Command(BaseCommand):
-    help = "Cria dados de exemplo para as 15 entidades"
+    help = "Cria dados de exemplo para as 15 entidades e as contas de teste"
 
     def handle(self, *args, **options):
         if Cargo.objects.exists():
-            self.stdout.write(self.style.WARNING("O banco já tem dados. Nada foi feito."))
-            return
+            self.stdout.write(self.style.WARNING("O banco já tem dados. Os dados de exemplo não foram recriados."))
+        else:
+            self.criar_dados()
+            self.stdout.write(self.style.SUCCESS("Dados de exemplo criados com sucesso!"))
+        self.criar_contas()
 
+    # ------------------------------------------------------------------
+    def criar_contas(self):
+        User = get_user_model()
+
+        if not User.objects.filter(email__iexact=ADMIN_EMAIL).exists():
+            User.objects.create_superuser(username=ADMIN_EMAIL, email=ADMIN_EMAIL, password=ADMIN_SENHA,
+                                          first_name="Admin", last_name="IronFit")
+            self.stdout.write(self.style.SUCCESS(f"Administrador criado: {ADMIN_EMAIL} / {ADMIN_SENHA}"))
+        else:
+            self.stdout.write(f"Administrador {ADMIN_EMAIL} já existe.")
+
+        aluno = Aluno.objects.filter(email__iexact=ALUNO_EMAIL).first()
+        if aluno is None:
+            self.stdout.write(self.style.WARNING(f"Nenhum aluno com o e-mail {ALUNO_EMAIL}: conta de aluno não criada."))
+            return
+        if aluno.usuario_id is None and not User.objects.filter(email__iexact=ALUNO_EMAIL).exists():
+            nome, _, sobrenome = aluno.nome.partition(" ")
+            aluno.usuario = User.objects.create_user(username=ALUNO_EMAIL, email=ALUNO_EMAIL, password=ALUNO_SENHA,
+                                                     first_name=nome, last_name=sobrenome)
+            aluno.save(update_fields=["usuario"])
+            self.stdout.write(self.style.SUCCESS(f"Conta do aluno {aluno.nome} criada: {ALUNO_EMAIL} / {ALUNO_SENHA}"))
+        else:
+            self.stdout.write(f"Conta do aluno {ALUNO_EMAIL} já existe.")
+
+        # histórico de avaliações para o gráfico de evolução da Área do Aluno
+        if aluno.avaliacoes.count() < 3:
+            instrutor = Instrutor.objects.first()
+            hoje = date.today()
+            if instrutor:
+                for dias, peso in [(75, "82.4"), (45, "80.1")]:
+                    AvaliacaoFisica.objects.get_or_create(
+                        aluno=aluno, data_avaliacao=hoje - timedelta(days=dias),
+                        defaults={"instrutor": instrutor, "peso": Decimal(peso), "altura": Decimal("1.78")})
+                self.stdout.write(f"Avaliações antigas de {aluno.nome} adicionadas (gráfico de evolução).")
+
+    # ------------------------------------------------------------------
+    def criar_dados(self):
         hoje = date.today()
 
         # Cargo -> Funcionario -> Instrutor
@@ -111,4 +161,3 @@ class Command(BaseCommand):
         AvaliacaoFisica.objects.create(aluno=alunos[2], instrutor=rafael, data_avaliacao=hoje - timedelta(days=3),
                                        peso=Decimal("85.2"), altura=Decimal("1.82"))
 
-        self.stdout.write(self.style.SUCCESS("Dados de exemplo criados com sucesso!"))

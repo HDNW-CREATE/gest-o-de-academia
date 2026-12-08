@@ -1,0 +1,37 @@
+{% load static %}<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block titulo %}Entrar{% endblock %} | IronFit</title>
+  <link rel="icon" type="image/png" href="{% static 'academia/img/mascote-rosto.png' %}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'academia/style.css' %}?v=2">
+</head>
+<body class="pagina-auth">
+  <main class="auth">
+    <section class="auth-lado" aria-hidden="true">
+      <p class="hero-tag">Supere seus limites</p>
+      <p class="auth-slogan">Seu treino, seus <span>resultados</span>, na palma da mão.</p>
+      <picture>
+        <source srcset="{% static 'academia/img/mascote.webp' %}" type="image/webp">
+        <img src="{% static 'academia/img/mascote.png' %}" alt="" class="auth-mascote" width="605" height="640">
+      </picture>
+    </section>
+
+    <section class="auth-caixa">
+      <a href="{% url 'entrar' %}" class="logo logo-com-mascote auth-logo"><img src="{% static 'academia/img/mascote-rosto.png' %}" alt="" class="logo-mascote" width="44" height="44">IRON<span>FIT</span></a>
+
+      {% if messages %}
+        {% for msg in messages %}
+          <div class="alerta alerta-{{ msg.tags }}" role="status">{{ msg }}</div>
+        {% endfor %}
+      {% endif %}
+
+      {% block conteudo %}{% endblock %}
+    </section>
+  </main>
+  <footer>IFMT Campus Várzea Grande · Gestão de Academia · Python + Django</footer>
+</body>
+</html>

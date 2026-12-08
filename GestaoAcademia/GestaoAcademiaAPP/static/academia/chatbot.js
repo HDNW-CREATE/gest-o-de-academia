@@ -22,10 +22,16 @@
 
   var acoes = {};
   cfg.acoes.forEach(function (a) { acoes[a.id] = a; });
+  var modoAluno = cfg.modo === "aluno";
+  var FRASE_PENDENTES = modoAluno ? "Vou te mostrar seus pagamentos… 🔎" : "Separando quem está com pagamento em aberto… 🔎";
+  function fraseAbrir(a) {
+    if (modoAluno) return "Já te levo lá! Abrindo <b>" + a.rotulo.replace(/^Ver /, "") + "</b>… 💪";
+    return "Bora! Abrindo <b>" + a.rotulo.toLowerCase() + "</b>… 💪";
+  }
 
   // Palavras que o Iron reconhece para cada cadastro (sem acento, minúsculas)
   var PALAVRAS = {
-    aluno: ["aluno", "alunos", "aluna", "cliente", "inscrever"],
+    aluno: ["aluno", "alunos", "aluna", "cliente", "inscrever", "dados", "cpf", "perfil", "cadastro"],
     equipamento: ["maquina", "maquinas", "equipamento", "equipamentos", "aparelho", "aparelhos",
                   "esteira", "bike", "bicicleta", "haltere", "halteres", "anilha", "supino", "leg"],
     matricula: ["matricula", "matriculas", "matricular", "inscricao"],
@@ -104,12 +110,12 @@
 
   // ---------------- Menus ----------------
   function opcaoAcao(a) {
-    return { texto: a.icone + " " + a.rotulo, acao: function () { ir(a.add, "Bora! Abrindo <b>" + a.rotulo.toLowerCase() + "</b>… 💪"); } };
+    return { texto: a.icone + " " + a.rotulo, acao: function () { ir(a.add, fraseAbrir(a)); } };
   }
 
   function menuPrincipal(saudacao) {
     var ops = cfg.acoes.filter(function (a) { return a.atalho && a.add; }).map(opcaoAcao);
-    ops.push({ texto: "⏳ Pagamentos em aberto", acao: function () { ir(cfg.pendentes, "Separando quem está com pagamento em aberto… 🔎"); } });
+    ops.push({ texto: modoAluno ? "⏳ Tenho algo em aberto?" : "⏳ Pagamentos em aberto", acao: function () { ir(cfg.pendentes, FRASE_PENDENTES); } });
     ops.push({ texto: "➕ Mais opções", secundario: true, acao: maisOpcoes });
     falaBot(saudacao || "O que vamos fazer agora?", ops);
   }
@@ -128,7 +134,7 @@
     var t = semAcento(texto);
     var palavras = t.split(/[^a-z0-9]+/);
 
-    if (PENDENTE.test(t)) return ir(cfg.pendentes, "Separando quem está com pagamento em aberto… 🔎");
+    if (PENDENTE.test(t)) return ir(cfg.pendentes, FRASE_PENDENTES);
     if (/\b(obrigad|valeu|vlw|tmj)/.test(t)) return digitando(function () { falaBot("Tamo junto! Supere seus limites! 💪🦍"); });
     if (/^(oi|ola|eai|e ai|opa|bom dia|boa tarde|boa noite|hey|salve)\b/.test(t) && palavras.length <= 3) {
       return digitando(function () { menuPrincipal("Fala, campeão! 👊 O que vamos fazer?"); });
@@ -144,12 +150,12 @@
 
     if (achado) {
       var nome = achado.rotulo.replace(/^(Adicionar|Novo|Nova|Registrar|Agendar|Lançar) /, "");
-      if (VER.test(t) && achado.lista) return ir(achado.lista, "Abrindo a lista de <b>" + nome + "</b>… 📋");
-      return ir(achado.add, "Bora! Abrindo <b>" + achado.rotulo.toLowerCase() + "</b>… 💪");
+      if (VER.test(t) && achado.lista && !modoAluno) return ir(achado.lista, "Abrindo a lista de <b>" + nome + "</b>… 📋");
+      return ir(achado.add, fraseAbrir(achado));
     }
 
     digitando(function () {
-      menuPrincipal("Hmm, não entendi 🤔. Tenta algo como <i>“adicionar aluno”</i>, <i>“nova máquina”</i> ou <i>“ver pagamentos”</i>. Ou escolhe aqui:");
+      menuPrincipal(cfg.naoEntendi || "Hmm, não entendi 🤔. Tenta algo como <i>“adicionar aluno”</i>, <i>“nova máquina”</i> ou <i>“ver pagamentos”</i>. Ou escolhe aqui:");
     });
   }
 
@@ -165,7 +171,7 @@
       iniciado = true;
       falaBot("E aí! Eu sou o <b>Iron</b>, mascote da IronFit 🦍💪");
       digitando(function () {
-        menuPrincipal("Quer <b>adicionar um aluno</b>, <b>cadastrar uma máquina</b> ou outra coisa?");
+        menuPrincipal(cfg.boasVindas || "Quer <b>adicionar um aluno</b>, <b>cadastrar uma máquina</b> ou outra coisa?");
       });
     }
     setTimeout(function () { campo.focus(); }, 50);

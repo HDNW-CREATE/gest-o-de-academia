@@ -1,0 +1,57 @@
+{% load static %}<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block titulo %}Área do Aluno{% endblock %} | IronFit</title>
+  <link rel="icon" type="image/png" href="{% static 'academia/img/mascote-rosto.png' %}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'academia/style.css' %}?v=2">
+</head>
+<body class="area-aluno">
+  <input type="checkbox" id="menu-toggle" class="menu-toggle" aria-hidden="true">
+
+  <header class="barra-mobile">
+    <a href="{% url 'aluno_inicio' %}" class="logo logo-com-mascote"><img src="{% static 'academia/img/mascote-rosto.png' %}" alt="" class="logo-mascote" width="34" height="34">IRON<span>FIT</span></a>
+    <label for="menu-toggle" class="hamburguer" aria-label="Abrir menu"><span></span><span></span><span></span></label>
+  </header>
+
+  <aside class="sidebar">
+    <a href="{% url 'aluno_inicio' %}" class="logo logo-com-mascote"><img src="{% static 'academia/img/mascote-rosto.png' %}" alt="" class="logo-mascote" width="44" height="44">IRON<span>FIT</span></a>
+    <p class="logo-sub">Área do Aluno</p>
+    <nav aria-label="Menu do aluno">
+      <a href="{% url 'aluno_inicio' %}" class="menu-item {% if aba == 'inicio' %}ativo{% endif %}"><span class="menu-ico">🏠</span> Início</a>
+      <a href="{% url 'aluno_matricula' %}" class="menu-item {% if aba == 'matricula' %}ativo{% endif %}"><span class="menu-ico">📝</span> Matrícula e plano</a>
+      <a href="{% url 'aluno_pagamentos' %}" class="menu-item {% if aba == 'pagamentos' %}ativo{% endif %}"><span class="menu-ico">💰</span> Pagamentos</a>
+      <a href="{% url 'aluno_aulas' %}" class="menu-item {% if aba == 'aulas' %}ativo{% endif %}"><span class="menu-ico">🤸</span> Aulas e horários</a>
+      <a href="{% url 'aluno_presencas' %}" class="menu-item {% if aba == 'presencas' %}ativo{% endif %}"><span class="menu-ico">✅</span> Presenças</a>
+      <a href="{% url 'aluno_avaliacoes' %}" class="menu-item {% if aba == 'avaliacoes' %}ativo{% endif %}"><span class="menu-ico">📏</span> Avaliações físicas</a>
+      <a href="{% url 'aluno_dados' %}" class="menu-item {% if aba == 'dados' %}ativo{% endif %}"><span class="menu-ico">🧍</span> Meus dados</a>
+      <a href="{% url 'aluno_senha' %}" class="menu-item {% if aba == 'senha' %}ativo{% endif %}"><span class="menu-ico">🔒</span> Trocar senha</a>
+    </nav>
+    {% include "academia/_menu_usuario.html" %}
+  </aside>
+  <label for="menu-toggle" class="sombra-menu" aria-hidden="true"></label>
+
+  <main class="conteudo">
+    {% if messages %}
+      {% for msg in messages %}
+        <div class="alerta alerta-{{ msg.tags }}" role="status">{{ msg }}</div>
+      {% endfor %}
+    {% endif %}
+    {% block conteudo %}{% endblock %}
+    <footer>IronFit · Área do Aluno · Seus dados são só seus 🔒</footer>
+  </main>
+
+  {# Atalhos no rodapé do celular #}
+  <nav class="abas-aluno" aria-label="Atalhos">
+    <a href="{% url 'aluno_inicio' %}" class="{% if aba == 'inicio' %}ativo{% endif %}"><span>🏠</span>Início</a>
+    <a href="{% url 'aluno_pagamentos' %}" class="{% if aba == 'pagamentos' %}ativo{% endif %}"><span>💰</span>Pagamentos</a>
+    <a href="{% url 'aluno_aulas' %}" class="{% if aba == 'aulas' %}ativo{% endif %}"><span>🤸</span>Aulas</a>
+    <a href="{% url 'aluno_presencas' %}" class="{% if aba == 'presencas' %}ativo{% endif %}"><span>✅</span>Presenças</a>
+    <a href="{% url 'aluno_avaliacoes' %}" class="{% if aba == 'avaliacoes' %}ativo{% endif %}"><span>📏</span>Avaliação</a>
+  </nav>
+  {% include "academia/_chatbot.html" %}
+</body>
+</html>

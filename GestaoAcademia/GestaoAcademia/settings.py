@@ -17,7 +17,7 @@ from pathlib import Path
 BASE_DIR = Path(__file__).resolve().parent.parent
 
 
-# Configurações sensíveis vêm de variáveis de ambiente (veja PYTHONANYWHERE.md).
+# Configurações sensíveis vêm de variáveis de ambiente (veja o README.md).
 # Sem elas, o projeto usa os valores de desenvolvimento abaixo.
 
 # SECURITY WARNING: keep the secret key used in production secret!
@@ -134,6 +134,14 @@ AUTH_PASSWORD_VALIDATORS = [
         "NAME": "django.contrib.auth.password_validation.NumericPasswordValidator",
     },
 ]
+
+
+# Login
+# Todos (aluno e administrador) entram pela mesma tela, com e-mail e senha.
+AUTHENTICATION_BACKENDS = ["GestaoAcademiaAPP.backends.EmailBackend"]
+LOGIN_URL = "entrar"
+LOGIN_REDIRECT_URL = "inicio"  # a página inicial manda staff para /gestao/ e aluno para /aluno/
+LOGOUT_REDIRECT_URL = "entrar"
 
 
 # Internationalization
