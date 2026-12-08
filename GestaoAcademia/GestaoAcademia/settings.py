@@ -102,11 +102,15 @@ else:
     # Na Vercel o disco do projeto é somente leitura: copia o banco para /tmp,
     # que aceita escrita (os dados novos duram só enquanto a função estiver ativa;
     # para dados permanentes, configure DATABASE_URL com um Postgres).
-    if os.environ.get("VERCEL"):
+    if os.environ.get("VERCEL") and SQLITE_PATH.exists():
+        import hashlib
         import shutil
 
-        tmp_db = Path("/tmp/db.sqlite3")
-        if not tmp_db.exists() and SQLITE_PATH.exists():
+        # o nome da cópia leva a "impressão digital" do banco do repositório: quando o
+        # db.sqlite3 muda (novo deploy), uma cópia nova é feita em vez de reaproveitar a antiga
+        assinatura = hashlib.sha1(SQLITE_PATH.read_bytes()).hexdigest()[:12]
+        tmp_db = Path(f"/tmp/db-{assinatura}.sqlite3")
+        if not tmp_db.exists():
             shutil.copyfile(SQLITE_PATH, tmp_db)
         SQLITE_PATH = tmp_db
     DATABASES = {

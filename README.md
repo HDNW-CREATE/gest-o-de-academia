@@ -132,5 +132,9 @@ DATABASE_URL="postgres://..." python manage.py migrate
 DATABASE_URL="postgres://..." python manage.py popular    # opcional: dados e contas de teste
 ```
 
+Ao ligar, o `api/index.py` já faz isso sozinho: aplica as migrações e garante as contas de
+teste (sem apagar nem alterar dados existentes). Para desligar esse passo, defina
+`IRONFIT_PREPARAR_BANCO=0` na Vercel.
+
 Outras variáveis úteis em produção: `DJANGO_SECRET_KEY` (uma chave secreta própria) e
 `DJANGO_DEBUG=0`.

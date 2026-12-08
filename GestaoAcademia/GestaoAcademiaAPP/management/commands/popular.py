@@ -47,14 +47,26 @@ class Command(BaseCommand):
 
         aluno = Aluno.objects.filter(email__iexact=ALUNO_EMAIL).first()
         if aluno is None:
-            self.stdout.write(self.style.WARNING(f"Nenhum aluno com o e-mail {ALUNO_EMAIL}: conta de aluno não criada."))
-            return
-        if aluno.usuario_id is None and not User.objects.filter(email__iexact=ALUNO_EMAIL).exists():
-            nome, _, sobrenome = aluno.nome.partition(" ")
-            aluno.usuario = User.objects.create_user(username=ALUNO_EMAIL, email=ALUNO_EMAIL, password=ALUNO_SENHA,
-                                                     first_name=nome, last_name=sobrenome)
-            aluno.save(update_fields=["usuario"])
-            self.stdout.write(self.style.SUCCESS(f"Conta do aluno {aluno.nome} criada: {ALUNO_EMAIL} / {ALUNO_SENHA}"))
+            # banco sem o aluno de exemplo (ex.: Postgres com dados próprios): cria um aluno de teste
+            endereco = Endereco.objects.create(logradouro="Rua das Flores, 10", bairro="Centro",
+                                               cidade="Várzea Grande", estado="MT")
+            cpf = "000.000.000-00"
+            if Aluno.objects.filter(cpf=cpf).exists():
+                cpf = "000.000.000-01"
+            aluno = Aluno.objects.create(nome="Usuário Teste", cpf=cpf, data_nascimento=date(2000, 1, 1),
+                                         email=ALUNO_EMAIL, endereco=endereco)
+            self.stdout.write(self.style.SUCCESS(f"Aluno de teste criado com o e-mail {ALUNO_EMAIL}."))
+
+        usuario = User.objects.filter(email__iexact=ALUNO_EMAIL).first()
+        if aluno.usuario_id is None:
+            if usuario is None:
+                nome, _, sobrenome = aluno.nome.partition(" ")
+                usuario = User.objects.create_user(username=ALUNO_EMAIL, email=ALUNO_EMAIL, password=ALUNO_SENHA,
+                                                   first_name=nome, last_name=sobrenome)
+                self.stdout.write(self.style.SUCCESS(f"Conta do aluno {aluno.nome} criada: {ALUNO_EMAIL} / {ALUNO_SENHA}"))
+            if not Aluno.objects.filter(usuario=usuario).exists():
+                aluno.usuario = usuario
+                aluno.save(update_fields=["usuario"])
         else:
             self.stdout.write(f"Conta do aluno {ALUNO_EMAIL} já existe.")
 
