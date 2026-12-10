@@ -27,7 +27,9 @@ SECRET_KEY = os.environ.get(
 )
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = os.environ.get("DJANGO_DEBUG", "1") == "1"
+# No computador o padrão é DEBUG ligado; na Vercel o padrão é desligado
+# (para ligar lá, defina DJANGO_DEBUG=1 nas variáveis de ambiente).
+DEBUG = os.environ.get("DJANGO_DEBUG", "0" if os.environ.get("VERCEL") else "1") == "1"
 
 ALLOWED_HOSTS = [h for h in os.environ.get("DJANGO_ALLOWED_HOSTS", "").split(",") if h]
 CSRF_TRUSTED_ORIGINS = [o for o in os.environ.get("DJANGO_CSRF_TRUSTED_ORIGINS", "").split(",") if o]
@@ -39,6 +41,15 @@ if os.environ.get("VERCEL"):
     SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
     SESSION_COOKIE_SECURE = True
     CSRF_COOKIE_SECURE = True
+    # Na Vercel cada acesso pode cair numa "cópia" diferente do servidor, cada uma com
+    # o seu próprio SQLite em /tmp. Guardar a sessão (o login) num cookie assinado
+    # faz o login valer em todas as cópias, sem depender do banco.
+    if not (os.environ.get("DATABASE_URL") or os.environ.get("POSTGRES_URL")):
+        SESSION_ENGINE = "django.contrib.sessions.backends.signed_cookies"
+
+# Quando a verificação CSRF falha (ex.: página de login antiga, aberta de novo pelo
+# iPhone depois de outro login), volta para a mesma tela com um aviso, em vez do erro 403.
+CSRF_FAILURE_VIEW = "GestaoAcademiaAPP.views_aluno.csrf_falhou"
 
 
 # Application definition

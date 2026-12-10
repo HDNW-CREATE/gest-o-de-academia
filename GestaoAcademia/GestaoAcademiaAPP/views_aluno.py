@@ -5,15 +5,19 @@ O aluno só vê os próprios dados, sempre somente leitura (a única coisa que e
 altera é a própria senha).
 """
 import calendar
+from urllib.parse import urlencode
 from datetime import date
 
 from django.contrib import messages
 from django.contrib.auth import get_user_model, login, logout, update_session_auth_hash
+import logging
+
 from django.db import transaction
 from django.db.models import Sum
 from django.shortcuts import redirect, render
 from django.utils.dateformat import format as formatar_data
 from django.utils.http import url_has_allowed_host_and_scheme
+from django.views.decorators.cache import never_cache
 
 from .acesso import aluno_required, destino_do_usuario
 from .forms import CadastroForm, EntrarForm, TrocarSenhaForm
@@ -21,6 +25,7 @@ from .models import DIAS_SEMANA, Aula, Horario, Pagamento, Presenca
 from .views import COR_STATUS, moeda
 
 BACKEND = "GestaoAcademiaAPP.backends.EmailBackend"
+logger = logging.getLogger(__name__)
 
 
 # =====================================================================
@@ -35,6 +40,7 @@ def _proximo_seguro(request):
     return ""
 
 
+@never_cache  # o navegador não guarda a tela: o código CSRF do formulário está sempre atualizado
 def entrar(request):
     """Tela de entrada (também é a página inicial "/")."""
     if request.user.is_authenticated:
@@ -48,6 +54,7 @@ def entrar(request):
     return render(request, "academia/auth/entrar.html", {"form": form, "next": _proximo_seguro(request)})
 
 
+@never_cache
 def cadastro(request):
     """O aluno cria a conta com e-mail e senha e já entra logado (sem confirmação)."""
     if request.user.is_authenticated:
@@ -73,6 +80,27 @@ def cadastro(request):
             return redirect("entrar")
 
     return render(request, "academia/auth/cadastro.html", {"form": form})
+
+
+def csrf_falhou(request, reason=""):
+    """
+    Usada no lugar da página "Proibido (403) Verificação CSRF falhou".
+
+    Isso acontece quando o formulário enviado foi aberto antes de um login/saída
+    (o código de segurança muda a cada login) ou ficou guardado pelo navegador.
+    Em vez de mostrar o erro, volta para a mesma tela, agora com um código novo.
+    """
+    logger.warning("CSRF falhou em %s: %s", request.path, reason)
+    messages.warning(request, "A página tinha expirado. Por favor, tente de novo.")
+    if request.method == "POST" and url_has_allowed_host_and_scheme(
+        request.path, allowed_hosts={request.get_host()}
+    ):
+        destino = request.path
+        proximo = _proximo_seguro(request)
+        if proximo:
+            destino += "?" + urlencode({"next": proximo})
+        return redirect(destino)
+    return redirect("entrar")
 
 
 def sair(request):
