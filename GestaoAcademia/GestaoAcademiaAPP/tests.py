@@ -107,7 +107,7 @@ class LoginTeste(BaseTeste):
     def test_sair(self):
         self.client.force_login(self.user_ana)
         resp = self.client.post(reverse("sair"))
-        self.assertRedirects(resp, reverse("entrar"))
+        self.assertRedirects(resp, reverse("entrar"), fetch_redirect_response=False)
         self.assertNotIn("_auth_user_id", self.client.session)
 
 
@@ -139,7 +139,7 @@ class CadastroTeste(BaseTeste):
     def test_cadastro_de_quem_ja_tem_conta_vai_para_entrada(self):
         resp = self.client.post(reverse("cadastro"), {
             "email": "ana@email.com", "senha1": SENHA, "senha2": SENHA}, follow=True)
-        self.assertRedirects(resp, reverse("entrar"))
+        self.assertRedirects(resp, reverse("entrar"), fetch_redirect_response=False)
         self.assertContains(resp, "Você já tem uma conta")
         self.assertEqual(User.objects.filter(email__iexact="ana@email.com").count(), 1)
 
@@ -240,3 +240,32 @@ class GestaoTeste(BaseTeste):
         self.client.force_login(self.staff)
         resp = self.client.get(reverse("novo", args=["alunos"]))
         self.assertNotContains(resp, 'name="usuario"')
+
+
+class CsrfTests(TestCase):
+    """Formulário com código CSRF antigo: volta para a tela com aviso, sem erro 403."""
+
+    def setUp(self):
+        from django.test import Client
+        self.client = Client(enforce_csrf_checks=True)
+
+    def test_tela_de_login_nao_fica_em_cache(self):
+        resp = self.client.get(reverse("entrar"))
+        self.assertIn("no-store", resp["Cache-Control"])
+
+    def test_token_antigo_volta_para_o_login(self):
+        self.client.get(reverse("entrar"))  # recebe o cookie csrftoken
+        resp = self.client.post(reverse("entrar"), {
+            "email": "x@x.com", "senha": "123", "csrfmiddlewaretoken": "a" * 64,
+        })
+        self.assertRedirects(resp, reverse("entrar"), fetch_redirect_response=False)
+        pagina = self.client.get(reverse("entrar"))
+        self.assertContains(pagina, "A página tinha expirado")
+
+    def test_token_atual_funciona(self):
+        pagina = self.client.get(reverse("entrar"))
+        token = pagina.context["csrf_token"]
+        resp = self.client.post(reverse("entrar"), {
+            "email": "x@x.com", "senha": "errada", "csrfmiddlewaretoken": str(token),
+        })
+        self.assertEqual(resp.status_code, 200)
